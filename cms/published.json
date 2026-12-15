@@ -1,0 +1,6078 @@
+{
+  "revision": 4,
+  "site": {
+    "layoutVersion": 2,
+    "settings": {
+      "seoTitle": {
+        "en": "Syed Kashif Bukhari | Spiritual Guidance & Online Istikhara",
+        "ur": "سید کاشف بخاری | روحانی رہنمائی اور آن لائن استخارہ"
+      },
+      "seoDescription": {
+        "en": "Syed Kashif Bukhari — English and Urdu spiritual consultation, Online Istikhara and faith-based guidance. Contact directly on WhatsApp.",
+        "ur": "سید کاشف بخاری سے اردو اور انگریزی میں روحانی مشاورت اور آن لائن استخارے کے لیے واٹس ایپ پر رابطہ کریں۔"
+      },
+      "canonical": "",
+      "og": "",
+      "noindex": true,
+      "brand": {
+        "en": "Syed Kashif Bukhari",
+        "ur": "سید کاشف بخاری"
+      },
+      "tagline": {
+        "en": "Online Istikhara with Syed Kashif Bukhari in English and Urdu.",
+        "ur": "سید کاشف بخاری سے اردو اور انگریزی میں آن لائن استخارہ۔"
+      },
+      "consult": {
+        "en": "WhatsApp",
+        "ur": "واٹس ایپ"
+      },
+      "call": {
+        "en": "Call",
+        "ur": "کال"
+      },
+      "footer": {
+        "en": "Personal guidance through prayer, reflection and practical conversation in Urdu and English.",
+        "ur": "دعا، غور و فکر اور عملی گفتگو کے ذریعے اردو اور انگریزی میں رہنمائی۔"
+      },
+      "copyright": {
+        "en": "Syed Kashif Bukhari. All rights reserved.",
+        "ur": "سید کاشف بخاری۔ جملہ حقوق محفوظ ہیں۔"
+      },
+      "disclaimer": {
+        "en": "This website provides spiritual consultation, not medical or emergency services.",
+        "ur": "یہ ویب سائٹ روحانی مشاورت کے لیے ہے، طبی یا ہنگامی خدمات کے لیے نہیں۔"
+      },
+      "whatsapp": "+923152767681",
+      "telephone": "+923152767681",
+      "greeting": {
+        "en": "Assalamualaikum, I would like to request a consultation.",
+        "ur": "السلام علیکم، میں مشاورت چاہتا ہوں۔"
+      },
+      "email": "",
+      "location": {
+        "en": "",
+        "ur": ""
+      },
+      "floating": true,
+      "bottom": true,
+      "language": "en",
+      "sitemap": true,
+      "nofollow": true,
+      "verification": "",
+      "analytics": "",
+      "ads": "",
+      "pixel": ""
+    },
+    "theme": {
+      "green": "#073e30",
+      "deep": "#052b21",
+      "gold": "#d8b66b",
+      "ivory": "#faf7ef",
+      "header": "#ffffff",
+      "footer": "#04271e",
+      "heading": "#073e30",
+      "ink": "#182c24",
+      "button": "#d8b66b",
+      "buttonText": "#052b21",
+      "border": "#e8dfcb",
+      "card": "#ffffff",
+      "display": "Fraunces Variable",
+      "font": "Inter Variable",
+      "radius": 16,
+      "spacing": 72
+    },
+    "media": [
+      {
+        "id": "istikhara-prayer-beads",
+        "alt": {
+          "en": "A hand holding prayer beads",
+          "ur": "ہاتھ میں تسبیح"
+        },
+        "credit": "",
+        "license": "",
+        "source": ""
+      },
+      {
+        "id": "marriage-gold-rings",
+        "alt": {
+          "en": "Two gold wedding rings on a stone",
+          "ur": "پتھر پر رکھی سونے کی دو انگوٹھیاں"
+        },
+        "credit": "",
+        "license": "",
+        "source": ""
+      },
+      {
+        "id": "spiritual-guidance-mosque-arches",
+        "alt": {
+          "en": "Sunlight filtering through stone arches in a mosque",
+          "ur": "مسجد کی پتھریلی محرابوں سے چھنتی دھوپ"
+        },
+        "credit": "",
+        "license": "",
+        "source": ""
+      },
+      {
+        "id": "wazaif-open-quran",
+        "alt": {
+          "en": "An open Quran on a wooden stand",
+          "ur": "لکڑی کے رحل پر کھلا ہوا قرآنِ پاک"
+        },
+        "credit": "",
+        "license": "",
+        "source": ""
+      },
+      {
+        "id": "family-at-sunset",
+        "alt": {
+          "en": "A family watching the sunset by the sea",
+          "ur": "سمندر کے کنارے غروبِ آفتاب دیکھتا ہوا خاندان"
+        },
+        "credit": "",
+        "license": "",
+        "source": ""
+      },
+      {
+        "id": "business-planning-desk",
+        "alt": {
+          "en": "Calculator, charts and glasses on a desk",
+          "ur": "میز پر کیلکولیٹر، چارٹ اور چشمہ"
+        },
+        "credit": "",
+        "license": "",
+        "source": ""
+      }
+    ],
+    "sections": [
+      {
+        "id": "home",
+        "title": {
+          "en": "Seek guidance",
+          "ur": "اپنے فیصلے میں"
+        },
+        "description": {
+          "en": "Learn how to pray Istikhara and talk through a marriage proposal, a family matter or a career choice. Speak to Syed Kashif Bukhari by phone or WhatsApp.",
+          "ur": "استخارے کا طریقہ جانیں اور شادی، خاندان یا روزگار کے بارے میں سید کاشف بخاری سے اردو یا انگریزی میں فون یا واٹس ایپ پر گفتگو کریں۔"
+        },
+        "label": {
+          "en": "Seek guidance",
+          "ur": "آن لائن استخارہ اور مشاورت"
+        },
+        "extra": {
+          "en": "for life’s big decisions",
+          "ur": "اللہ سے رہنمائی مانگیں"
+        },
+        "button": {
+          "en": "WhatsApp us",
+          "ur": "واٹس ایپ کریں"
+        },
+        "url": "whatsapp",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "Syed Kashif Bukhari",
+          "ur": "سید کاشف بخاری"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Private conversation",
+              "ur": "نجی گفتگو"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Urdu and English",
+              "ur": "اردو اور انگریزی"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Prayer and reflection",
+              "ur": "دعا اور غور و فکر"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "No promised outcomes",
+              "ur": "نتائج کی ضمانت نہیں"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "dua",
+        "title": {
+          "en": "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ",
+          "ur": "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ"
+        },
+        "description": {
+          "en": "Allah, I ask You to guide my choice through Your knowledge and give me strength through Your power.",
+          "ur": "اے اللہ، میں تیرے علم کے وسیلے سے خیر مانگتا ہوں اور تیری قدرت سے طاقت مانگتا ہوں۔"
+        },
+        "label": {
+          "en": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+          "ur": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+        },
+        "extra": {
+          "en": "Opening of the Istikhara dua · Sahih al-Bukhari 1162",
+          "ur": "دعائے استخارہ کا آغاز · صحیح بخاری ۱۱۶۲"
+        },
+        "button": {
+          "en": "How to pray Istikhara",
+          "ur": "استخارے کا طریقہ"
+        },
+        "url": "/salat-al-istikhara",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "intro",
+        "title": {
+          "en": "Explore services",
+          "ur": "خدمات دیکھیں"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "steps",
+        "title": {
+          "en": "How it works",
+          "ur": "طریقہ کار"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "Three simple steps",
+          "ur": "تین آسان مراحل"
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "basics",
+        "title": {
+          "en": "What is Istikhara?",
+          "ur": "استخارہ کیا ہے؟"
+        },
+        "description": {
+          "en": "Istikhara is a prayer for help with a choice. When more than one path is open to you, you can ask Allah to make the better one easier and turn you away from harm.",
+          "ur": "استخارہ کسی فیصلے میں اللہ سے بھلائی مانگنے کی دعا ہے۔ جب کئی راستے ہوں تو اللہ سے بہتر راستے کی آسانی اور نقصان سے حفاظت مانگیں۔"
+        },
+        "label": {
+          "en": "The basics",
+          "ur": "بنیادی معلومات"
+        },
+        "extra": {
+          "en": "You can still ask questions, check the facts and seek advice. A dream is not a requirement.",
+          "ur": "سوال پوچھیں، حقائق معلوم کریں اور مشورہ لیں۔ خواب آنا ضروری نہیں۔"
+        },
+        "button": {
+          "en": "Read the prayer guide",
+          "ur": "طریقہ پڑھیں"
+        },
+        "url": "/salat-al-istikhara",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Make wudu and offer two voluntary rak‘ahs.",
+              "ur": "وضو کر کے دو رکعت نفل ادا کریں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Recite the dua with your decision in mind.",
+              "ur": "اپنے معاملے کو ذہن میں رکھ کر دعا پڑھیں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Ask for advice from someone you trust.",
+              "ur": "کسی قابل اعتماد شخص سے مشورہ کریں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Consider the evidence and make your choice.",
+              "ur": "حقائق پر غور کر کے فیصلہ کریں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "services",
+        "title": {
+          "en": "Our services",
+          "ur": "ہماری خدمات"
+        },
+        "description": {
+          "en": "Discuss a question about marriage, work or family life. Choose a topic to see what you can ask and how to prepare.",
+          "ur": "شادی، روزگار یا خاندانی زندگی کے بارے میں مشورہ کریں۔ موضوع منتخب کر کے تفصیل پڑھیں۔"
+        },
+        "label": {
+          "en": "Istikhara and personal consultation",
+          "ur": "استخارہ اور ذاتی مشاورت"
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "wazaif-open-quran",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "What should I ask before accepting a proposal?",
+              "ur": "رشتہ قبول کرنے سے پہلے کیا پوچھوں؟"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "How can I weigh a new job offer?",
+              "ur": "نئی ملازمت کی پیشکش پر کیسے غور کروں؟"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "How do we begin a difficult family conversation?",
+              "ur": "مشکل خاندانی بات چیت کیسے شروع کریں؟"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "principles",
+        "title": {
+          "en": "Respectful, practical guidance",
+          "ur": "باوقار اور عملی رہنمائی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "Our principles",
+          "ur": "ہمارے اصول"
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "featured",
+        "title": {
+          "en": "Featured services",
+          "ur": "نمایاں خدمات"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "request",
+        "title": {
+          "en": "Online Istikhara form",
+          "ur": "آن لائن استخارہ فارم"
+        },
+        "description": {
+          "en": "Use this form to prepare a message for Syed Kashif Bukhari. Review it in WhatsApp before sending.",
+          "ur": "سید کاشف بخاری کے لیے پیغام لکھیں۔ بھیجنے سے پہلے واٹس ایپ میں پڑھ لیں۔"
+        },
+        "label": {
+          "en": "Direct WhatsApp request",
+          "ur": "واٹس ایپ پر درخواست"
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Continue to WhatsApp",
+          "ur": "واٹس ایپ کھولیں"
+        },
+        "url": "whatsapp",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Your name",
+              "ur": "نام"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Preferred time (optional)",
+              "ur": "مناسب وقت (اختیاری)"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "City & country",
+              "ur": "شہر اور ملک"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Consultation topic",
+              "ur": "موضوع"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Preferred language",
+              "ur": "زبان"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Your question",
+              "ur": "آپ کا سوال"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "articles",
+        "title": {
+          "en": "Istikhara guides",
+          "ur": "استخارہ کے مضامین"
+        },
+        "description": {
+          "en": "Short readings for common questions.",
+          "ur": "عام سوالات کے مختصر جوابات۔"
+        },
+        "label": {
+          "en": "Learn",
+          "ur": "مطالعہ"
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Browse all guides",
+          "ur": "تمام مضامین"
+        },
+        "url": "/guides",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "faq",
+        "title": {
+          "en": "Frequently asked questions",
+          "ur": "اکثر پوچھے جانے والے سوالات"
+        },
+        "description": {
+          "en": "Consultation offers religious education. For medical, legal or financial concerns, speak to a qualified professional.",
+          "ur": "مشاورت دینی تعلیم کے لیے ہے۔ طبی، قانونی یا مالی معاملات میں متعلقہ ماہر سے رجوع کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Read the disclaimer",
+          "ur": "وضاحت پڑھیں"
+        },
+        "url": "/disclaimer",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "contact",
+        "title": {
+          "en": "Begin a conversation today",
+          "ur": "آج ہی رابطہ کریں"
+        },
+        "description": {
+          "en": "Speak with Syed Kashif Bukhari in English or Urdu. Call directly or start a conversation on WhatsApp.",
+          "ur": "سید کاشف بخاری سے اردو یا انگریزی میں فون یا واٹس ایپ پر بات کریں۔"
+        },
+        "label": {
+          "en": "WE'RE HERE TO LISTEN",
+          "ur": "ہم سے رابطہ کریں"
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "WhatsApp consultation",
+          "ur": "واٹس ایپ مشاورت"
+        },
+        "url": "whatsapp",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "message",
+        "title": {
+          "en": "Send a message",
+          "ur": "پیغام بھیجیں"
+        },
+        "description": {
+          "en": "Your message opens in WhatsApp. This website does not save your form entries.",
+          "ur": "پیغام واٹس ایپ میں کھلے گا۔ ویب سائٹ فارم کی معلومات محفوظ نہیں کرتی۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Send on WhatsApp",
+          "ur": "واٹس ایپ پر بھیجیں"
+        },
+        "url": "whatsapp",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Your name",
+              "ur": "نام"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Country",
+              "ur": "ملک"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Your question",
+              "ur": "آپ کا سوال"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      }
+    ],
+    "services": [
+      {
+        "id": "online-istikhara",
+        "title": {
+          "en": "Online Istikhara",
+          "ur": "آن لائن استخارہ"
+        },
+        "description": {
+          "en": "Learn how to pray Istikhara when facing an important decision.",
+          "ur": "اہم فیصلے کے وقت نمازِ استخارہ کا طریقہ جانیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "Online Istikhara for the decision ahead",
+          "ur": "اپنے فیصلے کے لیے آن لائن استخارہ"
+        },
+        "button": {
+          "en": "Enquire now",
+          "ur": "مزید معلومات"
+        },
+        "url": "whatsapp",
+        "image": "istikhara-prayer-beads",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "online-istikhara",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "How to prepare",
+              "ur": "گفتگو کی تیاری"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Name one decision and the options you have already considered.",
+              "ur": "ایک فیصلہ اور اس کے ممکنہ راستے بیان کریں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "You can begin with a short question. Please avoid sending identity documents or another person’s private messages.",
+              "ur": "مختصر سوال سے ابتدا کریں۔ شناختی کاغذات یا کسی کے نجی پیغامات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "Online Istikhara | Syed Kashif Bukhari",
+          "ur": "آن لائن استخارہ | سید کاشف بخاری"
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-for-marriage",
+        "title": {
+          "en": "Istikhara for marriage",
+          "ur": "شادی کا استخارہ"
+        },
+        "description": {
+          "en": "Weigh a proposal while considering consent, values and daily life.",
+          "ur": "رضامندی، اقدار اور روزمرہ زندگی کے تناظر میں رشتے پر غور کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Discuss on WhatsApp",
+          "ur": "واٹس ایپ پر بات کریں"
+        },
+        "url": "whatsapp",
+        "image": "marriage-gold-rings",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "istikhara-for-marriage",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "How to prepare",
+              "ur": "گفتگو کی تیاری"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Discuss where you hope to live, family commitments and how you handle differences.",
+              "ur": "رہائش، خاندانی ذمہ داریوں اور اختلافات کے حل پر بات کریں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "You can begin with a short question. Please avoid sending identity documents or another person’s private messages.",
+              "ur": "مختصر سوال سے ابتدا کریں۔ شناختی کاغذات یا کسی کے نجی پیغامات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-for-love-marriage",
+        "title": {
+          "en": "Choosing a spouse",
+          "ur": "پسند کی شادی"
+        },
+        "description": {
+          "en": "Plan a respectful conversation with your family about your choice.",
+          "ur": "اپنی پسند کے بارے میں خاندان سے باوقار گفتگو کی تیاری کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Discuss on WhatsApp",
+          "ur": "واٹس ایپ پر بات کریں"
+        },
+        "url": "whatsapp",
+        "image": "family-at-sunset",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "istikhara-for-love-marriage",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "How to prepare",
+              "ur": "گفتگو کی تیاری"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Identify a relative who will listen to both sides without applying pressure.",
+              "ur": "ایسے رشتہ دار کو منتخب کریں جو دباؤ کے بغیر دونوں کی بات سنے۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "You can begin with a short question. Please avoid sending identity documents or another person’s private messages.",
+              "ur": "مختصر سوال سے ابتدا کریں۔ شناختی کاغذات یا کسی کے نجی پیغامات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "business-guidance",
+        "title": {
+          "en": "Business Guidance",
+          "ur": "کاروباری رہنمائی"
+        },
+        "description": {
+          "en": "Reflect on business decisions, work and career choices in light of Islamic values.",
+          "ur": "اسلامی اقدار کی روشنی میں کاروباری فیصلوں اور پیشے کے انتخاب پر غور کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Enquire now",
+          "ur": "مزید معلومات"
+        },
+        "url": "whatsapp",
+        "image": "business-planning-desk",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "business-guidance",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "How to prepare",
+              "ur": "گفتگو کی تیاری"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Compare the working hours, responsibilities and written terms of each offer.",
+              "ur": "ہر پیشکش کے اوقات، ذمہ داریوں اور تحریری شرائط کا موازنہ کریں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "You can begin with a short question. Please avoid sending identity documents or another person’s private messages.",
+              "ur": "مختصر سوال سے ابتدا کریں۔ شناختی کاغذات یا کسی کے نجی پیغامات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "quranic-wazaif",
+        "title": {
+          "en": "Quranic Wazaif",
+          "ur": "قرآنی وظائف"
+        },
+        "description": {
+          "en": "Learn the meanings of Quranic prayers and how to recite them.",
+          "ur": "قرآنی دعاؤں کے معانی اور انہیں پڑھنے کا طریقہ جانیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Enquire now",
+          "ur": "مزید معلومات"
+        },
+        "url": "whatsapp",
+        "image": "wazaif-open-quran",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "quranic-wazaif",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "How to prepare",
+              "ur": "گفتگو کی تیاری"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Choose a prayer you would like to understand before adding it to your routine.",
+              "ur": "معمول بنانے سے پہلے ایسی دعا چنیں جس کا مفہوم سمجھنا چاہتے ہیں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "You can begin with a short question. Please avoid sending identity documents or another person’s private messages.",
+              "ur": "مختصر سوال سے ابتدا کریں۔ شناختی کاغذات یا کسی کے نجی پیغامات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "waiting-for-a-rishta",
+        "title": {
+          "en": "Waiting for a proposal",
+          "ur": "رشتے کا انتظار"
+        },
+        "description": {
+          "en": "Consider what you want in a partner and how to communicate it.",
+          "ur": "شریک حیات کے بارے میں اپنی ترجیحات واضح کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Discuss on WhatsApp",
+          "ur": "واٹس ایپ پر بات کریں"
+        },
+        "url": "whatsapp",
+        "image": "spiritual-guidance-mosque-arches",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "waiting-for-a-rishta",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "How to prepare",
+              "ur": "گفتگو کی تیاری"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Separate the qualities that matter to you from the expectations of others.",
+              "ur": "اپنی اہم ترجیحات کو دوسروں کی توقعات سے الگ کریں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "You can begin with a short question. Please avoid sending identity documents or another person’s private messages.",
+              "ur": "مختصر سوال سے ابتدا کریں۔ شناختی کاغذات یا کسی کے نجی پیغامات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "marriage-guidance",
+        "title": {
+          "en": "Marriage Guidance",
+          "ur": "شادی کی رہنمائی"
+        },
+        "description": {
+          "en": "Discuss expectations, communication and decisions about marriage.",
+          "ur": "شادی سے متعلق توقعات، باہمی گفتگو اور فیصلوں پر مشورہ کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Enquire now",
+          "ur": "مزید معلومات"
+        },
+        "url": "whatsapp",
+        "image": "marriage-gold-rings",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "marriage-guidance",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "How to prepare",
+              "ur": "گفتگو کی تیاری"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Choose one recurring disagreement and describe what each partner needs.",
+              "ur": "ایک بار بار ہونے والا اختلاف چنیں اور دونوں کی ضروریات بیان کریں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "You can begin with a short question. Please avoid sending identity documents or another person’s private messages.",
+              "ur": "مختصر سوال سے ابتدا کریں۔ شناختی کاغذات یا کسی کے نجی پیغامات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "family-guidance",
+        "title": {
+          "en": "Family Guidance",
+          "ur": "خاندانی رہنمائی"
+        },
+        "description": {
+          "en": "Talk through family concerns and ways to listen to one another.",
+          "ur": "گھریلو مسائل اور ایک دوسرے کی بات سمجھنے کے طریقوں پر گفتگو کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Enquire now",
+          "ur": "مزید معلومات"
+        },
+        "url": "whatsapp",
+        "image": "family-at-sunset",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "family-guidance",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "How to prepare",
+              "ur": "گفتگو کی تیاری"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Think of a time when everyone felt heard. What helped the conversation then?",
+              "ur": "وہ موقع یاد کریں جب سب کی بات سنی گئی۔ تب کیا مددگار رہا؟"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "You can begin with a short question. Please avoid sending identity documents or another person’s private messages.",
+              "ur": "مختصر سوال سے ابتدا کریں۔ شناختی کاغذات یا کسی کے نجی پیغامات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "spiritual-guidance",
+        "title": {
+          "en": "Spiritual Guidance",
+          "ur": "روحانی رہنمائی"
+        },
+        "description": {
+          "en": "Explore ways to make time for prayer and reflection in daily life.",
+          "ur": "روزمرہ زندگی میں عبادت اور غور و فکر کے لیے وقت نکالنے کے طریقے جانیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Enquire now",
+          "ur": "مزید معلومات"
+        },
+        "url": "whatsapp",
+        "image": "spiritual-guidance-mosque-arches",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "spiritual-guidance",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "How to prepare",
+              "ur": "گفتگو کی تیاری"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Think about the time you can realistically set aside for worship each day.",
+              "ur": "سوچیں کہ روزانہ عبادت کے لیے کتنا وقت نکال سکتے ہیں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "You can begin with a short question. Please avoid sending identity documents or another person’s private messages.",
+              "ur": "مختصر سوال سے ابتدا کریں۔ شناختی کاغذات یا کسی کے نجی پیغامات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "islamic-consultation",
+        "title": {
+          "en": "Personal consultation",
+          "ur": "ذاتی مشاورت"
+        },
+        "description": {
+          "en": "Talk through an everyday decision in the light of faith.",
+          "ur": "روزمرہ فیصلوں پر ایمان کی روشنی میں گفتگو کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Discuss on WhatsApp",
+          "ur": "واٹس ایپ پر بات کریں"
+        },
+        "url": "whatsapp",
+        "image": "wazaif-open-quran",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "islamic-consultation",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "How to prepare",
+              "ur": "گفتگو کی تیاری"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Write one question you want to explore and what would help you move forward.",
+              "ur": "ایک سوال لکھیں اور بتائیں کہ آگے بڑھنے میں کیا مددگار ہوگا۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "You can begin with a short question. Please avoid sending identity documents or another person’s private messages.",
+              "ur": "مختصر سوال سے ابتدا کریں۔ شناختی کاغذات یا کسی کے نجی پیغامات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      }
+    ],
+    "pages": [
+      {
+        "id": "guides",
+        "title": {
+          "en": "Istikhara guides",
+          "ur": "استخارہ کے مضامین"
+        },
+        "description": {
+          "en": "Explore the prayer, its meaning and everyday questions about making decisions.",
+          "ur": "دعا، اس کے مفہوم اور روزمرہ فیصلوں سے متعلق سوالات کا مطالعہ کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "guides",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "salat-al-istikhara",
+        "title": {
+          "en": "How to pray Istikhara",
+          "ur": "استخارہ کا طریقہ"
+        },
+        "description": {
+          "en": "Begin with a choice you are considering. The prayer is a way of asking Allah for what is good.",
+          "ur": "اپنے معاملے پر غور کریں۔ استخارہ اللہ سے خیر مانگنے کا طریقہ ہے۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "Read the dua",
+          "ur": "دعا پڑھیں"
+        },
+        "url": "https://sunnah.com/bukhari:1162",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "salat-al-istikhara",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "The prayer",
+              "ur": "نماز"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Make wudu and pray two voluntary rak‘ahs. Then recite the supplication for Istikhara, naming your matter.",
+              "ur": "وضو کر کے دو رکعت نفل ادا کریں۔ پھر اپنا معاملہ بیان کرتے ہوئے دعائے استخارہ پڑھیں۔"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Heading",
+            "body": {
+              "en": "The supplication",
+              "ur": "دعا"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Read the full Arabic prayer and translation in Sahih al-Bukhari 1162 at the link below.",
+              "ur": "مکمل عربی دعا اور ترجمہ نیچے صحیح بخاری ۱۱۶۲ کے حوالے میں پڑھیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "faq",
+        "title": {
+          "en": "Questions about Istikhara",
+          "ur": "استخارہ کے بارے میں سوالات"
+        },
+        "description": {
+          "en": "Answers about prayer and contacting us.",
+          "ur": "دعا اور رابطے کے بارے میں جوابات۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "faq",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "how-it-works",
+        "title": {
+          "en": "How consultation works",
+          "ur": "مشاورت کا طریقہ"
+        },
+        "description": {
+          "en": "Choose a language and a time to discuss your decision.",
+          "ur": "اپنے معاملے پر گفتگو کے لیے زبان اور وقت منتخب کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "how-it-works",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "about",
+        "title": {
+          "en": "About Syed Kashif Bukhari",
+          "ur": "سید کاشف بخاری کا تعارف"
+        },
+        "description": {
+          "en": "Syed Kashif Bukhari offers conversations about prayer, marriage, family and work in English and Urdu.",
+          "ur": "سید کاشف بخاری اردو اور انگریزی میں دعا، شادی، خاندان اور روزگار کے بارے میں مشاورت فراہم کرتے ہیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "about",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "Our approach",
+              "ur": "ہمارا طریقہ"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Bring a question rather than a full personal history. We can discuss a prayer, a practical concern or a conversation you are preparing for.",
+              "ur": "مکمل ذاتی تفصیلات کی بجائے اپنا سوال بتائیں۔ ہم دعا، عملی مسئلے یا گفتگو کی تیاری پر بات کر سکتے ہیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "contact",
+        "title": {
+          "en": "Contact Syed Kashif Bukhari",
+          "ur": "سید کاشف بخاری سے رابطہ"
+        },
+        "description": {
+          "en": "Call directly or prepare a WhatsApp request below. Include only details relevant to your question.",
+          "ur": "براہ راست فون کریں یا واٹس ایپ درخواست تیار کریں۔ صرف ضروری معلومات شامل کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "contact",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "privacy",
+        "title": {
+          "en": "Privacy",
+          "ur": "رازداری"
+        },
+        "description": {
+          "en": "These forms prepare a WhatsApp message in your browser. The website does not store the form fields in its database.",
+          "ur": "فارم آپ کے براؤزر میں واٹس ایپ پیغام تیار کرتے ہیں۔ ویب سائٹ یہ معلومات ڈیٹابیس میں محفوظ نہیں کرتی۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "privacy",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "External services",
+              "ur": "بیرونی خدمات"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Opening WhatsApp passes the prepared text to WhatsApp. Review your message before sending. Optional measurement tools require consent. Contact us about privacy questions.",
+              "ur": "واٹس ایپ کھولنے سے تیار کردہ متن واٹس ایپ کو ملتا ہے۔ بھیجنے سے پہلے پڑھیں۔ اختیاری تجزیے کے لیے رضامندی ضروری ہے۔ سوالات کے لیے رابطہ کریں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "terms",
+        "title": {
+          "en": "Terms of use",
+          "ur": "استعمال کی شرائط"
+        },
+        "description": {
+          "en": "The guides are for personal study. Verify details relevant to your own circumstances and make your own decisions.",
+          "ur": "مضامین ذاتی مطالعے کے لیے ہیں۔ اپنی صورت حال کے مطابق معلومات کی تصدیق اور فیصلہ خود کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "terms",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "refund-policy",
+        "title": {
+          "en": "Fees and refunds",
+          "ur": "فیس اور واپسی"
+        },
+        "description": {
+          "en": "This website does not collect payments. Before arranging any paid consultation, ask for the fee and cancellation terms in writing. Contact us directly with questions about an existing arrangement.",
+          "ur": "یہ ویب سائٹ ادائیگی وصول نہیں کرتی۔ کسی فیس والی مشاورت سے پہلے فیس اور منسوخی کی شرائط تحریری طور پر پوچھیں۔ پہلے سے طے شدہ معاملے کے لیے رابطہ کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "refund-policy",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "disclaimer",
+        "title": {
+          "en": "Consultation disclaimer",
+          "ur": "مشاورت کی وضاحت"
+        },
+        "description": {
+          "en": "Religious guidance cannot predict an outcome. For health, legal, financial or emergency questions, contact the appropriate qualified service.",
+          "ur": "دینی رہنمائی نتیجے کی پیش گوئی نہیں کر سکتی۔ طبی، قانونی، مالی یا ہنگامی سوالات کے لیے متعلقہ ماہر سے رجوع کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "disclaimer",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-basics",
+        "title": {
+          "en": "Istikhara basics",
+          "ur": "استخارہ کی بنیاد"
+        },
+        "description": {
+          "en": "Learn what to ask for and how prayer fits into a decision.",
+          "ur": "جانیں کہ کیا مانگنا ہے اور دعا فیصلے میں کیسے مدد دیتی ہے۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "istikhara-basics",
+        "category": {
+          "en": "Istikhara basics",
+          "ur": "استخارہ کی بنیاد"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-results",
+        "title": {
+          "en": "After prayer",
+          "ur": "دعا کے بعد"
+        },
+        "description": {
+          "en": "Consider next steps without relying on signs or predictions.",
+          "ur": "اشاروں یا پیش گوئیوں پر انحصار کیے بغیر اگلے قدم پر غور کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "istikhara-results",
+        "category": {
+          "en": "After prayer",
+          "ur": "دعا کے بعد"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "marriage-and-rishta",
+        "title": {
+          "en": "Marriage and proposals",
+          "ur": "شادی اور رشتے"
+        },
+        "description": {
+          "en": "Questions to consider before making a commitment.",
+          "ur": "وعدہ کرنے سے پہلے غور کرنے والے سوالات۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "marriage-and-rishta",
+        "category": {
+          "en": "Marriage and proposals",
+          "ur": "شادی اور رشتے"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "online-guidance",
+        "title": {
+          "en": "Online consultation",
+          "ur": "آن لائن مشاورت"
+        },
+        "description": {
+          "en": "Make a useful start to a private conversation.",
+          "ur": "نجی گفتگو کا مفید آغاز کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "online-guidance",
+        "category": {
+          "en": "Online consultation",
+          "ur": "آن لائن مشاورت"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "qurani-wazaif-and-duas",
+        "title": {
+          "en": "Quran and duas",
+          "ur": "قرآن اور دعائیں"
+        },
+        "description": {
+          "en": "Read about building a thoughtful routine of prayer.",
+          "ur": "دعا کا بامقصد معمول بنانے کے بارے میں پڑھیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "qurani-wazaif-and-duas",
+        "category": {
+          "en": "Quran and duas",
+          "ur": "قرآن اور دعائیں"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "rohani-care-and-ruqyah",
+        "title": {
+          "en": "Spiritual care",
+          "ur": "روحانی نگہداشت"
+        },
+        "description": {
+          "en": "Consider ways to offer support with respect and permission.",
+          "ur": "احترام اور اجازت کے ساتھ مدد کرنے کے طریقے جانیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "rohani-care-and-ruqyah",
+        "category": {
+          "en": "Spiritual care",
+          "ur": "روحانی نگہداشت"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      }
+    ],
+    "articles": [
+      {
+        "id": "what-is-istikhara",
+        "title": {
+          "en": "When is Istikhara helpful?",
+          "ur": "استخارہ کب مفید ہے؟"
+        },
+        "description": {
+          "en": "Consider a choice between two acceptable paths, such as staying in your job or taking a new role.",
+          "ur": "دو جائز راستوں پر غور کریں، مثلاً موجودہ ملازمت جاری رکھنا یا نئی اختیار کرنا۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "what-is-istikhara",
+        "category": {
+          "en": "Istikhara basics",
+          "ur": "استخارہ کی بنیاد"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "Start with the facts",
+              "ur": "حقائق سے ابتدا کریں"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Write down what you know about both options. Ask about anything still unclear, such as travel, hours or family commitments. Then bring the choice to your prayer.",
+              "ur": "دونوں راستوں کے متعلق معلومات لکھیں۔ سفر، اوقات یا خاندانی ذمہ داریوں سے متعلق ابہام دور کریں۔ پھر اپنے معاملے کے لیے دعا کریں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-dua",
+        "title": {
+          "en": "What does the dua ask for?",
+          "ur": "دعائے استخارہ کا مفہوم"
+        },
+        "description": {
+          "en": "The prayer begins by acknowledging that our knowledge is limited.",
+          "ur": "دعا کی ابتدا اپنے محدود علم کے اعتراف سے ہوتی ہے۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "istikhara-dua",
+        "category": {
+          "en": "Istikhara basics",
+          "ur": "استخارہ کی بنیاد"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "Asking for what is good",
+              "ur": "خیر طلب کرنا"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Think of a proposal that looks attractive today. The dua asks for good in faith, daily life and the longer term, including consequences we cannot yet see.",
+              "ur": "آج ایک رشتہ اچھا لگ سکتا ہے۔ دعا میں دین، زندگی اور انجام کے لیے بھلائی طلب کی جاتی ہے، ان نتائج کے لیے بھی جو ابھی معلوم نہیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "dreams-after-istikhara",
+        "title": {
+          "en": "What if I have no dream?",
+          "ur": "اگر خواب نہ آئے تو؟"
+        },
+        "description": {
+          "en": "A decision need not wait for a dream. Start by looking at what remains uncertain.",
+          "ur": "فیصلے کے لیے خواب کا انتظار ضروری نہیں۔ پہلے نامعلوم پہلو دیکھیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "dreams-after-istikhara",
+        "category": {
+          "en": "After prayer",
+          "ur": "دعا کے بعد"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Heading",
+            "body": {
+              "en": "A practical next step",
+              "ur": "ایک عملی قدم"
+            },
+            "image": "",
+            "url": ""
+          },
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "If you are unsure about a business partnership, review expectations with the other person and seek independent advice. Prayer can accompany that work.",
+              "ur": "کاروباری شراکت میں تردد ہو تو دوسرے فریق سے توقعات پر بات اور آزادانہ مشورہ کریں۔ اس کے ساتھ دعا جاری رکھیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "marriage-and-rishta-guide",
+        "title": {
+          "en": "Talking about expectations",
+          "ur": "توقعات پر گفتگو"
+        },
+        "description": {
+          "en": "Ask how you would share household tasks, support relatives and manage time together.",
+          "ur": "گھریلو کام، رشتہ داروں کی مدد اور ساتھ وقت گزارنے پر بات کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "marriage-and-rishta-guide",
+        "category": {
+          "en": "Marriage and proposals",
+          "ur": "شادی اور رشتے"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Give each person time to answer. A quiet conversation about everyday routines may tell you more than a long list of preferences.",
+              "ur": "دونوں کو جواب دینے کا وقت دیں۔ روزمرہ معمولات کے بارے میں پرسکون بات چیت ترجیحات کی فہرست سے زیادہ بتا سکتی ہے۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "online-guidance-guide",
+        "title": {
+          "en": "Preparing a question",
+          "ur": "سوال کی تیاری"
+        },
+        "description": {
+          "en": "Summarise the choice in one sentence. Mention what you have already considered.",
+          "ur": "ایک جملے میں اپنا معاملہ اور اب تک کیے گئے غور کا خلاصہ لکھیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "online-guidance-guide",
+        "category": {
+          "en": "Online consultation",
+          "ur": "آن لائن مشاورت"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Ask one specific question. For example, ask how to combine prayer with advice from people familiar with your circumstances. Avoid sharing identity documents.",
+              "ur": "ایک واضح سوال پوچھیں۔ مثلاً دعا کے ساتھ اپنے حالات سے واقف لوگوں کا مشورہ کیسے لیں۔ شناختی دستاویزات نہ بھیجیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "qurani-wazaif-and-duas-guide",
+        "title": {
+          "en": "Learning a dua slowly",
+          "ur": "دعا آہستہ آہستہ سیکھنا"
+        },
+        "description": {
+          "en": "Start with a short passage. Read its meaning in a language you understand.",
+          "ur": "مختصر عبارت سے شروع کریں۔ اس کا مفہوم اپنی زبان میں پڑھیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "qurani-wazaif-and-duas-guide",
+        "category": {
+          "en": "Quran and duas",
+          "ur": "قرآن اور دعائیں"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Return to one phrase at a time. Ask a teacher about pronunciation and keep a note of where the prayer is recorded.",
+              "ur": "ایک وقت میں ایک جملہ دہرائیں۔ استاد سے تلفظ پوچھیں اور دعا کا حوالہ لکھ لیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "rohani-care-and-ruqyah-guide",
+        "title": {
+          "en": "Supporting someone in prayer",
+          "ur": "دعا میں کسی کا ساتھ دینا"
+        },
+        "description": {
+          "en": "Ask whether the person would like you to listen or pray with them.",
+          "ur": "پوچھیں کہ وہ چاہتے ہیں آپ بات سنیں یا ان کے ساتھ دعا کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "rohani-care-and-ruqyah-guide",
+        "category": {
+          "en": "Spiritual care",
+          "ur": "روحانی نگہداشت"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "Respect a request for space. Leave personal decisions to the person concerned and offer practical help only when invited.",
+              "ur": "اگر وہ تنہائی چاہیں تو احترام کریں۔ ذاتی فیصلے انہی پر چھوڑیں اور درخواست پر عملی مدد دیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "preparing-for-prayer",
+        "title": {
+          "en": "How can I prepare for prayer?",
+          "ur": "نماز کے لیے تیاری کیسے کروں؟"
+        },
+        "description": {
+          "en": "Turn an open-ended worry into a clear question about one choice.",
+          "ur": "ایک عمومی فکر کو کسی ایک فیصلے کے واضح سوال میں بدلیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "preparing-for-prayer",
+        "category": {
+          "en": "Istikhara basics",
+          "ur": "استخارہ کی بنیاد"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "For example, instead of asking what your career will look like, consider whether to accept a specific role. Write down the duties and the effect on your family. Clarify the offer before deciding.",
+              "ur": "مثلاً مستقبل کے پیشے کی پیش گوئی کے بجائے کسی خاص ملازمت کو قبول کرنے کے بارے میں سوچیں۔ ذمہ داریاں اور گھر پر اثرات لکھیں۔ فیصلے سے پہلے پیشکش کی تفصیل معلوم کریں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "consultation-and-prayer",
+        "title": {
+          "en": "Who should I ask for advice?",
+          "ur": "مشورہ کس سے لوں؟"
+        },
+        "description": {
+          "en": "Choose someone who understands the decision and can listen without a personal stake.",
+          "ur": "ایسے شخص کو منتخب کریں جو معاملہ سمجھتا ہو اور ذاتی مفاد کے بغیر سن سکے۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "consultation-and-prayer",
+        "category": {
+          "en": "Istikhara basics",
+          "ur": "استخارہ کی بنیاد"
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [
+          {
+            "type": "Paragraph",
+            "body": {
+              "en": "A colleague can describe what a new job involves. Someone close to you might spot how a long commute affects home life. Listen to both perspectives, then take time to reflect and pray.",
+              "ur": "ایک ساتھی نئی ملازمت کی ذمہ داریاں بتا سکتا ہے۔ گھر کا فرد روزانہ طویل سفر کا خاندانی زندگی پر اثر سمجھ سکتا ہے۔ دونوں کی بات سنیں، پھر غور و فکر اور دعا کے لیے وقت نکالیں۔"
+            },
+            "image": "",
+            "url": ""
+          }
+        ],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      }
+    ],
+    "videos": [],
+    "testimonials": [],
+    "menu": [
+      {
+        "id": "home",
+        "title": {
+          "en": "Home",
+          "ur": "ہوم"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "online-istikhara",
+        "title": {
+          "en": "Online Istikhara",
+          "ur": "آن لائن استخارہ"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/online-istikhara",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-for-marriage",
+        "title": {
+          "en": "Istikhara for marriage",
+          "ur": "شادی کا استخارہ"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/istikhara-for-marriage",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-for-love-marriage",
+        "title": {
+          "en": "Choosing a spouse",
+          "ur": "پسند کی شادی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/istikhara-for-love-marriage",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "business-guidance",
+        "title": {
+          "en": "Business Guidance",
+          "ur": "کاروباری رہنمائی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/business-guidance",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "quranic-wazaif",
+        "title": {
+          "en": "Quranic Wazaif",
+          "ur": "قرآنی وظائف"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/quranic-wazaif",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "waiting-for-a-rishta",
+        "title": {
+          "en": "Waiting for a proposal",
+          "ur": "رشتے کا انتظار"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/waiting-for-a-rishta",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "marriage-guidance",
+        "title": {
+          "en": "Marriage Guidance",
+          "ur": "شادی کی رہنمائی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/marriage-guidance",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "family-guidance",
+        "title": {
+          "en": "Family Guidance",
+          "ur": "خاندانی رہنمائی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/family-guidance",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "spiritual-guidance",
+        "title": {
+          "en": "Spiritual Guidance",
+          "ur": "روحانی رہنمائی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/spiritual-guidance",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "islamic-consultation",
+        "title": {
+          "en": "Personal consultation",
+          "ur": "ذاتی مشاورت"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/islamic-consultation",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "pray",
+        "title": {
+          "en": "How to pray",
+          "ur": "طریقہ"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/salat-al-istikhara",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "guides",
+        "title": {
+          "en": "Istikhara guides",
+          "ur": "استخارہ کے مضامین"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/guides",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Blog",
+          "ur": "مضامین"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-basics",
+        "title": {
+          "en": "Istikhara basics",
+          "ur": "استخارہ کی بنیاد"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/istikhara-basics",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Blog",
+          "ur": "مضامین"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-results",
+        "title": {
+          "en": "After prayer",
+          "ur": "دعا کے بعد"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/istikhara-results",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Blog",
+          "ur": "مضامین"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "marriage-and-rishta",
+        "title": {
+          "en": "Marriage and proposals",
+          "ur": "شادی اور رشتے"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/marriage-and-rishta",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Blog",
+          "ur": "مضامین"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "online-guidance",
+        "title": {
+          "en": "Online consultation",
+          "ur": "آن لائن مشاورت"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/online-guidance",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Blog",
+          "ur": "مضامین"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "qurani-wazaif-and-duas",
+        "title": {
+          "en": "Quran and duas",
+          "ur": "قرآن اور دعائیں"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/qurani-wazaif-and-duas",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Blog",
+          "ur": "مضامین"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "rohani-care-and-ruqyah",
+        "title": {
+          "en": "Spiritual care",
+          "ur": "روحانی نگہداشت"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/rohani-care-and-ruqyah",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Blog",
+          "ur": "مضامین"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "faq",
+        "title": {
+          "en": "FAQ",
+          "ur": "سوالات"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/faq",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "about",
+        "title": {
+          "en": "About",
+          "ur": "تعارف"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/about",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "contact",
+        "title": {
+          "en": "Contact",
+          "ur": "رابطہ"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/contact",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      }
+    ],
+    "footer": [
+      {
+        "id": "online-istikhara",
+        "title": {
+          "en": "Online Istikhara",
+          "ur": "آن لائن استخارہ"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/online-istikhara",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-for-marriage",
+        "title": {
+          "en": "Istikhara for marriage",
+          "ur": "شادی کا استخارہ"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/istikhara-for-marriage",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "istikhara-for-love-marriage",
+        "title": {
+          "en": "Choosing a spouse",
+          "ur": "پسند کی شادی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/istikhara-for-love-marriage",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "business-guidance",
+        "title": {
+          "en": "Business Guidance",
+          "ur": "کاروباری رہنمائی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/business-guidance",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "quranic-wazaif",
+        "title": {
+          "en": "Quranic Wazaif",
+          "ur": "قرآنی وظائف"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/quranic-wazaif",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "waiting-for-a-rishta",
+        "title": {
+          "en": "Waiting for a proposal",
+          "ur": "رشتے کا انتظار"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/waiting-for-a-rishta",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "marriage-guidance",
+        "title": {
+          "en": "Marriage Guidance",
+          "ur": "شادی کی رہنمائی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/marriage-guidance",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "family-guidance",
+        "title": {
+          "en": "Family Guidance",
+          "ur": "خاندانی رہنمائی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/family-guidance",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "spiritual-guidance",
+        "title": {
+          "en": "Spiritual Guidance",
+          "ur": "روحانی رہنمائی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/spiritual-guidance",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "islamic-consultation",
+        "title": {
+          "en": "Personal consultation",
+          "ur": "ذاتی مشاورت"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/islamic-consultation",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Services",
+          "ur": "خدمات"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "home",
+        "title": {
+          "en": "Home",
+          "ur": "ہوم"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "guides",
+        "title": {
+          "en": "Istikhara guides",
+          "ur": "استخارہ کے مضامین"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/guides",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "salat-al-istikhara",
+        "title": {
+          "en": "How to pray Istikhara",
+          "ur": "استخارہ کا طریقہ"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/salat-al-istikhara",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "faq",
+        "title": {
+          "en": "Questions about Istikhara",
+          "ur": "استخارہ کے بارے میں سوالات"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/faq",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "how-it-works",
+        "title": {
+          "en": "How consultation works",
+          "ur": "مشاورت کا طریقہ"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/how-it-works",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "about",
+        "title": {
+          "en": "About Syed Kashif Bukhari",
+          "ur": "سید کاشف بخاری کا تعارف"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/about",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "contact",
+        "title": {
+          "en": "Contact Syed Kashif Bukhari",
+          "ur": "سید کاشف بخاری سے رابطہ"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/contact",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "privacy",
+        "title": {
+          "en": "Privacy",
+          "ur": "رازداری"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/privacy",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "terms",
+        "title": {
+          "en": "Terms of use",
+          "ur": "استعمال کی شرائط"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/terms",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "refund-policy",
+        "title": {
+          "en": "Fees and refunds",
+          "ur": "فیس اور واپسی"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/refund-policy",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "disclaimer",
+        "title": {
+          "en": "Consultation disclaimer",
+          "ur": "مشاورت کی وضاحت"
+        },
+        "description": {
+          "en": "",
+          "ur": ""
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "/disclaimer",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "Quick links",
+          "ur": "اہم روابط"
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      }
+    ],
+    "social": [],
+    "faqs": [
+      {
+        "id": "meaning",
+        "title": {
+          "en": "What happens in an online consultation?",
+          "ur": "آن لائن مشاورت میں کیا ہوتا ہے؟"
+        },
+        "description": {
+          "en": "You describe a decision and can ask how to pray Istikhara yourself.",
+          "ur": "آپ اپنا معاملہ بیان کرتے ہیں اور خود استخارہ کرنے کا طریقہ پوچھ سکتے ہیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "dream",
+        "title": {
+          "en": "Must I see a dream?",
+          "ur": "کیا خواب آنا ضروری ہے؟"
+        },
+        "description": {
+          "en": "No. You can weigh the facts and seek advice after prayer.",
+          "ur": "نہیں۔ دعا کے بعد حقائق پر غور اور مشورہ کر سکتے ہیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "faq0",
+        "title": {
+          "en": "How can I request a consultation?",
+          "ur": "میں مشاورت کیسے حاصل کر سکتا ہوں؟"
+        },
+        "description": {
+          "en": "You can contact us directly using the WhatsApp or call buttons on this website.",
+          "ur": "واٹس ایپ یا فون کے بٹن کے ذریعے براہ راست رابطہ کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "faq1",
+        "title": {
+          "en": "Can I contact you from outside Pakistan?",
+          "ur": "کیا پاکستان سے باہر رابطہ ممکن ہے؟"
+        },
+        "description": {
+          "en": "Yes. WhatsApp allows you to get in touch from other countries.",
+          "ur": "جی ہاں، دوسرے ممالک سے واٹس ایپ پر رابطہ کیا جا سکتا ہے۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "faq2",
+        "title": {
+          "en": "Is there a customer account or registration?",
+          "ur": "کیا رجسٹریشن ضروری ہے؟"
+        },
+        "description": {
+          "en": "No. You do not need to register or create an account to contact us.",
+          "ur": "نہیں، رابطہ کرنے کے لیے رجسٹریشن ضروری نہیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "outcome",
+        "title": {
+          "en": "Can you promise a result?",
+          "ur": "کیا نتیجے کی ضمانت ہے؟"
+        },
+        "description": {
+          "en": "No. The conversation is for reflection and guidance. No outcome is guaranteed.",
+          "ur": "نہیں۔ گفتگو غور و فکر اور رہنمائی کے لیے ہے۔ کسی نتیجے کی ضمانت نہیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      }
+    ],
+    "steps": [
+      {
+        "id": "s0",
+        "title": {
+          "en": "Call or send a message",
+          "ur": "کال یا پیغام کریں"
+        },
+        "description": {
+          "en": "Choose a language and ask when a conversation is possible.",
+          "ur": "زبان منتخب کریں اور گفتگو کے لیے وقت معلوم کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "s1",
+        "title": {
+          "en": "Explain your decision",
+          "ur": "اپنا معاملہ بتائیں"
+        },
+        "description": {
+          "en": "Describe the choices in front of you. Leave out private details you do not need to share.",
+          "ur": "اپنے ممکنہ راستے بتائیں۔ غیر ضروری ذاتی تفصیلات نہ دیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "s2",
+        "title": {
+          "en": "Consider your next step",
+          "ur": "اگلا قدم سوچیں"
+        },
+        "description": {
+          "en": "Discuss the prayer and practical questions you can explore before deciding.",
+          "ur": "فیصلے سے پہلے دعا اور عملی سوالات پر گفتگو کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      }
+    ],
+    "highlights": [
+      {
+        "id": "h2",
+        "title": {
+          "en": "Speak in your language",
+          "ur": "اپنی زبان میں بات کریں"
+        },
+        "description": {
+          "en": "Contact us in English or Urdu from wherever you live.",
+          "ur": "دنیا میں کہیں سے بھی اردو یا انگریزی میں رابطہ کریں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "h1",
+        "title": {
+          "en": "Your decision is yours",
+          "ur": "فیصلہ آپ کا ہے"
+        },
+        "description": {
+          "en": "We discuss possibilities without pressure or predictions.",
+          "ur": "ہم بغیر دباؤ یا پیش گوئی کے امکانات پر بات کرتے ہیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      },
+      {
+        "id": "h0",
+        "title": {
+          "en": "Sources you can read",
+          "ur": "مستند حوالہ"
+        },
+        "description": {
+          "en": "Look up the prayer and its meaning in the linked guidance.",
+          "ur": "دیے گئے حوالے سے دعا اور اس کا مفہوم پڑھیں۔"
+        },
+        "label": {
+          "en": "",
+          "ur": ""
+        },
+        "extra": {
+          "en": "",
+          "ur": ""
+        },
+        "button": {
+          "en": "",
+          "ur": ""
+        },
+        "url": "",
+        "image": "",
+        "visible": true,
+        "background": "",
+        "foreground": "",
+        "align": "default",
+        "slug": "",
+        "category": {
+          "en": "",
+          "ur": ""
+        },
+        "date": "",
+        "group": {
+          "en": "",
+          "ur": ""
+        },
+        "blocks": [],
+        "seoTitle": {
+          "en": "",
+          "ur": ""
+        },
+        "seoDescription": {
+          "en": "",
+          "ur": ""
+        },
+        "canonical": "",
+        "og": "",
+        "noindex": false
+      }
+    ]
+  }
+}

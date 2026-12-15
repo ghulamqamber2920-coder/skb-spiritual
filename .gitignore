@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local pre-CMS working tree snapshot
+/.local-checkpoints/
+
+# Local Firebase service account downloads
+/skb-spiritual-*.json

@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The allowlist is part of the deployed rules. Clients cannot assign roles.
+    function owner() {
+      return request.auth != null
+        && request.auth.uid == 'lZOwUjnewReHdHhBw9oIC1SWYbv2'
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.time.toMillis() < request.auth.token.auth_time * 1000 + 3600000;
+    }
+    function asset(id) {
+      return id.matches('asset-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}');
+    }
+    function content(data) {
+      return data.json is string && data.json.size() <= 850000
+        && data.assets is list && data.assets.size() <= 250
+        && data.revision is int && data.revision > 0;
+    }
+    function record(data) {
+      return content(data)
+        && data.keys().hasOnly(['revision','modified','uid','json','assets'])
+        && data.uid == request.auth.uid && data.modified == request.time;
+    }
+    function updatedDraft() {
+      let draft = getAfter(/databases/$(database)/documents/skb/draft).data;
+      return draft.modified == request.time && draft.revision == request.resource.data.revision;
+    }
+    function free(id, name) {
+      let path = /databases/$(database)/documents/skb/$(name);
+      return !exists(path) || !(id in get(path).data.get('assets', []));
+    }
+    function published(id) {
+      return exists(/databases/$(database)/documents/published/site)
+        && id in get(/databases/$(database)/documents/published/site).data.assets;
+    }
+    match /skb/draft {
+      allow get: if owner();
+      allow create: if owner() && record(request.resource.data) && request.resource.data.revision == 1;
+      allow update: if owner() && record(request.resource.data)
+        && request.resource.data.revision == resource.data.revision + 1;
+    }
+    match /skb/live {
+      allow get: if owner();
+      allow create, update: if owner() && record(request.resource.data) && updatedDraft()
+        && getAfter(/databases/$(database)/documents/published/site).data.revision == request.resource.data.revision;
+    }
+    match /skb/{name} {
+      allow get: if name in ['archive','previous'] && owner();
+      allow create, update: if name in ['archive','previous'] && owner()
+        && record(request.resource.data) && updatedDraft();
+      allow get: if asset(name) && (owner() || published(name));
+      allow create: if asset(name) && owner()
+        && request.resource.data.keys().hasOnly(['bytes'])
+        && request.resource.data.bytes is bytes
+        && request.resource.data.bytes.size() > 12
+        && request.resource.data.bytes.size() <= 500000;
+      allow delete: if asset(name) && owner() && !published(name)
+        && free(name,'draft') && free(name,'live') && free(name,'previous') && free(name,'archive');
+    }
+    match /published/site {
+      allow get: if true;
+      allow create, update: if owner() && content(request.resource.data)
+        && request.resource.data.keys().hasOnly(['json','revision','assets'])
+        && updatedDraft()
+        && getAfter(/databases/$(database)/documents/skb/live).data.diff(request.resource.data)
+            .affectedKeys().hasOnly(['modified','uid']);
+    }
+    // No list operations, role writes, snapshot deletion or other paths are granted.
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "skb", "fieldPath": "json", "indexes": [] },
+    { "collectionGroup": "skb", "fieldPath": "bytes", "indexes": [] },
+    { "collectionGroup": "skb", "fieldPath": "assets", "indexes": [] },
+    { "collectionGroup": "published", "fieldPath": "json", "indexes": [] },
+    { "collectionGroup": "published", "fieldPath": "assets", "indexes": [] }
+  ]
+}

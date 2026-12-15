@@ -1,0 +1,78 @@
+name: SKB Hosting Preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skb-hosting-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.1'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Fetch the current published Firestore snapshot
+        run: npm run snapshot
+
+      - name: Build and check the static export
+        env:
+          FIREBASE_WEB_API_KEY: ${{ vars.SKB_FIREBASE_WEB_API_KEY }}
+          NEXT_PUBLIC_SITE_ORIGIN: https://skb-spiritual.web.app
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          if [ -z "$FIREBASE_WEB_API_KEY" ]; then
+            echo "::error::Add the Firebase Web app API key as the SKB_FIREBASE_WEB_API_KEY repository variable."
+            exit 1
+          fi
+          npm run build -- --webpack
+          npm run typecheck
+
+      - name: Check both names in the initial homepage HTML
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+
+          const { revision, site } = JSON.parse(readFileSync("cms/published.json", "utf8"));
+          const escape = (text) => text.replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;",
+          })[character]);
+          for (const [language, path] of [["en", "out/index.html"], ["ur", "out/ur.html"]]) {
+            const html = readFileSync(path, "utf8");
+            const brand = html.match(/<a\b[^>]*\bclass="brand"[^>]*>(?:(?!<\/a>)[\s\S])*?<strong>([^<]*)<\/strong>/)?.[1];
+            assert.equal(brand, escape(site.settings.brand[language]), `Incorrect ${language} name in initial HTML`);
+          }
+          console.log(`English and Urdu homepages match published revision ${revision}.`);
+          JS
+
+      - name: Deploy to the SKB preview channel
+        id: hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SKB_SPIRITUAL }}
+          firebaseToolsVersion: '15.39.0'
+          projectId: skb-spiritual
+          channelId: skb-cms-preview
+          expires: 7d
+
+      - name: Show preview URL
+        env:
+          PREVIEW_URL: ${{ steps.hosting.outputs.details_url }}
+        run: |
+          printf 'Preview: %s\n' "$PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
