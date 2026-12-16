@@ -570,7 +570,7 @@ export default function Website({
       </>}
       {page ? (
         <>
-          <div className="page-title">
+          <div className={page.presentation === "prayer-guide" && page.layout ? "page-title prayer-guide-hero" : "page-title"}>
             <div className="container">
               <a href={href("/")}>{text("Home", "ہوم")}</a> /{" "}
               {isGuide && s.pages.some((a) => a.slug === "guides") && (
@@ -600,7 +600,7 @@ export default function Website({
             >
               {page.layout !== undefined ? <>
                 {t(page.description) && <p data-preview-page-copy={preview ? "description" : undefined}>{t(page.description)}</p>}
-                <LayoutView nodes={page.layout} site={s} lang={l} preview={preview} />
+                <LayoutView nodes={page.presentation === "prayer-guide" ? page.layout.slice(0, 1) : page.layout} site={s} lang={l} preview={preview} />
               </> : <>
               {photo(page.image)}
               <p data-preview-page-copy={preview ? "description" : undefined}>{t(page.description)}</p>
@@ -686,6 +686,9 @@ export default function Website({
             </article>
             {!library && !(page.presentation === "prayer-guide" && page.layout) && side}
           </div>
+          {page.presentation === "prayer-guide" && !!page.layout?.slice(1).length && <div className="prayer-guide-contact">
+            <div className="container"><LayoutView nodes={page.layout.slice(1)} site={s} lang={l} preview={preview} /></div>
+          </div>}
         </>
       ) : (
         s.sections.map(section)

@@ -36,6 +36,12 @@ function LayoutPart({ node: n, site, lang, preview }: {
       break;
     case "Heading": content = <h2>{text}</h2>; break;
     case "Text": content = <p>{text}</p>; break;
+    case "List": content = <ol>{text.split("\n").filter(Boolean).map((line, index) => <li key={index}>{line}</li>)}</ol>; break;
+    case "FAQ": {
+      const [question, ...answer] = text.split("\n");
+      content = <details className="layout-faq"><summary>{question}</summary><p>{answer.join(" ")}</p></details>;
+      break;
+    }
     case "Image": content = image && <Photo id={image.id} alt={image.alt[lang]} />; break;
     case "Button": content = <a className="btn btn-dark" href={href}>{text}</a>; break;
     case "Navigation": content = <nav aria-label={lang === "ur" ? "مرکزی مینو" : "Main navigation"}>

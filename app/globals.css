@@ -1543,3 +1543,35 @@ a:focus-visible {
 @media (max-width: 767px) {
   .website .prayer-guide-layout .reading > .layout-element:first-of-type > .layout-columns { grid-template-columns: minmax(0, 1fr); }
 }
+
+.website .prayer-guide-hero h1 { max-width: 24ch; }
+.website .prayer-guide-layout .reading > .layout-element:first-of-type > .layout-columns {
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 320px);
+  gap: clamp(16px, 4vw, 48px);
+}
+.website .prayer-guide-layout .reading > .layout-element:first-of-type > .layout-columns > .layout-element:last-child {
+  position: sticky;
+  top: 94px;
+}
+.website .prayer-guide-layout .layout-element img {
+  display: block;
+  margin-inline: auto;
+  max-height: 520px;
+  object-fit: contain;
+}
+.website .layout-faq {
+  padding: 12px 16px;
+  border: 1px solid var(--border, #e6ded0);
+  border-radius: 12px;
+}
+.website .layout-faq summary { cursor: pointer; font-weight: 650; }
+.website .prayer-guide-contact {
+  padding-block: clamp(24px, 5vw, 56px);
+  background: var(--green, #103f31);
+  color: #fff;
+}
+.website .prayer-guide-contact h2 { color: inherit; }
+@media (max-width: 900px) {
+  .website .prayer-guide-layout .reading > .layout-element:first-of-type > .layout-columns { grid-template-columns: minmax(0, 1fr); }
+  .website .prayer-guide-layout .reading > .layout-element:first-of-type > .layout-columns > .layout-element:last-child { position: static; }
+}

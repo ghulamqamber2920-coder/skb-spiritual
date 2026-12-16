@@ -3,7 +3,7 @@ import { z } from "zod";
 const localized = z.object({ en: z.string().max(12000).default(""), ur: z.string().max(12000).default("") }).prefault({});
 const hex = z.string().regex(/^#[0-9a-f]{6}$/i).or(z.literal("")).default("");
 const key = z.string().regex(/^[a-z0-9-]{1,100}$/);
-export const elementTypes = ["Container", "Heading", "Text", "Image", "Button", "Divider", "Form", "Popup", "Navigation"] as const;
+export const elementTypes = ["Container", "Heading", "Text", "Image", "Button", "Divider", "Form", "Popup", "Navigation", "List", "FAQ"] as const;
 export type ElementType = typeof elementTypes[number];
 export interface LayoutElement {
   id: string;

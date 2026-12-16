@@ -126,7 +126,7 @@ export function Preview({
           }}>Remove</button>
           <button type="button" onClick={() => { setEditError(""); onSelectBlock?.(""); }}>Done</button>
         </div>
-        {["Heading", "Text", "Button", "Popup"].includes(active.type) &&
+        {["Heading", "Text", "Button", "Popup", "List", "FAQ"].includes(active.type) &&
           <Both name="Block text" value={active.text} set={(text) => apply((node) => [{ ...node, text }])} />}
         {active.type === "Image" ? <Pick site={site} name="Replace photo" value={active.image}
           set={(image) => apply((node) => [{ ...node, image }])} />
