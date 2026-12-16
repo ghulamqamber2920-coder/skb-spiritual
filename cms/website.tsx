@@ -191,7 +191,7 @@ export default function Website({
   }
   function section(x: Item) {
     if (x.layout !== undefined) return (
-      <section key={x.id} id={x.id} style={styles(x)}>
+      <section key={x.id} id={x.id} className={x.presentation === "imported-home" ? "imported-home" : undefined} style={styles(x)}>
         <div className="container"><LayoutView nodes={x.layout} site={s} lang={l} preview={preview} /></div>
       </section>
     );

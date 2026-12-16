@@ -37,6 +37,7 @@ export function Preview({
   onSelectBlock,
   onEditLayout,
   onEditPage,
+  homepageLayout,
 }: {
   site: Site;
   page?: Item;
@@ -45,6 +46,7 @@ export function Preview({
   onSelectBlock?: (id: string) => void;
   onEditLayout?: (nodes: LayoutElement[]) => void;
   onEditPage?: (patch: Partial<Item>) => void;
+  homepageLayout?: LayoutElement[];
 }) {
   const [lang, language] = useState(site.settings.language);
   const [width, size] = useState(1280);
@@ -73,7 +75,7 @@ export function Preview({
   const visibleSite = page && group
     ? { ...site, [group]: site[group].map((row) => row.id === page.id ? { ...page, visible: true } : row) }
     : site;
-  const nodes = page?.layout;
+  const nodes = page?.layout ?? homepageLayout;
   const active = nodes && selectedBlock ? findBlock(nodes, selectedBlock) : undefined;
   const [basics, showBasics] = useState(false);
   const [editError, setEditError] = useState("");
@@ -96,16 +98,17 @@ export function Preview({
           {fullscreen ? "Close full screen" : "Full screen"}
         </button>
       </div>
-      <div className="tools preview-device-tools" role="group" aria-label="Preview screen size">
-        {[1280, 820, 390].map((v, i) => (
-          <button key={v} aria-pressed={width === v} onClick={() => size(v)}>
-            {["Web", "Tablet", "Mobile"][i]}
-          </button>
-        ))}
-        <button onClick={() => language(lang === "en" ? "ur" : "en")}>
-          {lang === "en" ? "اردو" : "English"}
-        </button>
-      </div>
+      <details className="preview-view-settings">
+        <summary>Preview settings</summary>
+        <div className="preview-settings-fields">
+          <label>Screen size<select value={width} onChange={(event) => size(Number(event.target.value))}>
+            <option value={1280}>Desktop</option><option value={820}>Tablet</option><option value={390}>Mobile</option>
+          </select></label>
+          <label>Language<select value={lang} onChange={(event) => language(event.target.value === "ur" ? "ur" : "en")}>
+            <option value="en">English</option><option value="ur">Urdu</option>
+          </select></label>
+        </div>
+      </details>
       <div className="preview-browser-label">Draft preview · {onSelectBlock && "Click a block to edit · "}{width === 1280 ? "Desktop" : width === 820 ? "Tablet" : "Mobile"}</div>
       {page && onEditPage && <div className="preview-page-fields">
         <button type="button" aria-expanded={basics} onClick={() => showBasics(!basics)}>Heading, description &amp; featured photo</button>

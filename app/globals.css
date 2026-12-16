@@ -1575,3 +1575,13 @@ a:focus-visible {
   .website .prayer-guide-layout .reading > .layout-element:first-of-type > .layout-columns { grid-template-columns: minmax(0, 1fr); }
   .website .prayer-guide-layout .reading > .layout-element:first-of-type > .layout-columns > .layout-element:last-child { position: static; }
 }
+
+.website .imported-home > .container > .layout-element:first-child {
+  margin-block: 20px;
+  padding: clamp(24px, 6vw, 66px) !important;
+  border-radius: 20px;
+  background: var(--green, #073e30);
+  color: #fff;
+}
+.website .imported-home > .container > .layout-element:first-child h2 { color: inherit; }
+.website .imported-home .layout-element p { line-height: 1.65; }

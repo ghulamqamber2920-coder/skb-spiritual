@@ -69,10 +69,12 @@ export async function importWebsite(
       const row = importDocument(html, "en", url, { ...contacts, siteName: brand.en, ownerName: options?.ownerName || brand.en,
         sourceBrand: options?.sourceBrand, sourceOwner: options?.sourceOwner });
       const path = new URL(url).pathname;
+      if (/^(?:page not found|404\b|not found$)/i.test(row.title.en.trim()))
+        throw Error("The archive contains an error page here.");
       if (path === "/") {
         localRoutes.set("/", "/");
         site.sections.push(item.parse({ id: "imported-home", title: brand,
-          layout: row.layout }));
+          layout: row.layout, presentation: "imported-home" }));
       } else {
         const group = /^\/(guides|blog)\/.+/i.test(path) ? "articles"
           : /^\/services\/.+/i.test(path) ? "services" : "pages";
@@ -82,8 +84,7 @@ export async function importWebsite(
         slugs.add(slug);
         localRoutes.set(path.replace(/\/$/, ""), "/" + slug);
         site[group].push(item.parse({ ...row, slug, visible: true }));
-        if (site.menu.length < 8 && group !== "articles")
-          site.menu.push(item.parse({ id: row.id, title: row.title, url: "/" + slug, visible: true }));
+
       }
       imported.push(url);
     } catch (error) {
@@ -91,6 +92,18 @@ export async function importWebsite(
     }
   }
   if (!imported.length) throw Error("No pages could be imported. " + (skipped[0] ?? ""));
+  const menu = [
+    ["home", "Home", "ہوم", "/"],
+    ["about", "About", "تعارف", "/about"],
+    ["guides", "Guides", "مضامین", "/guides"],
+    ["services", "Services", "خدمات", "/services"],
+    ["faq", "FAQs", "عام سوالات", "/faq"],
+    ["contact", "Contact", "رابطہ", "/contact"],
+  ];
+  for (const [id, en, ur, path] of menu) {
+    const url = localRoutes.get(path);
+    if (url) site.menu.push(item.parse({ id: "import-menu-" + id, title: bi(en, ur), url }));
+  }
   for (const node of layoutNodes(site)) {
     if (!node.url.startsWith("https://")) continue;
     const url = new URL(node.url);

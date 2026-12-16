@@ -23,7 +23,9 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
   const sourceIdentity = identity && {
     ...identity,
     sourceBrand: identity.sourceBrand?.trim() || metadata('meta[property="og:site_name"], meta[name="application-name"]'),
-    sourceOwner: identity.sourceOwner?.trim() || metadata('meta[name="author"]'),
+    sourceOwner: identity.sourceOwner?.trim() ||
+      (source && new URL(source).hostname === "istikharatoday.com" && /Scholar Haider Shah/i.test(html)
+        ? "Scholar Haider Shah" : metadata('meta[name="author"]')),
   };
   const clean = (value: string) => {
     const text = stripTrackingText(value);
@@ -43,6 +45,7 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
   let section: LayoutElement | undefined;
   let grid: LayoutElement | undefined;
   const importedCards = new Set<Element>();
+  const contacts = new Set<"phone" | "whatsapp">();
   const editableText = (value: string) => local(clean(value.trim()).slice(0, 12000));
   function add(node: LayoutElement, heading: boolean) {
     grid = undefined;
@@ -52,13 +55,16 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
     }
     section.children.push(node);
   }
-  for (const el of Array.from(root.querySelectorAll("h2,h3,p,li,a[href]")).slice(0, 40)) {
+  for (const el of Array.from(root.querySelectorAll("h1,h2,h3,p,li,a[href]")).slice(0, 40)) {
     if (nodes.length >= 40) break;
     const parentLink = el.closest("a[href]");
     if (parentLink && importedCards.has(parentLink)) continue;
     if (el.closest("li") && el.tagName !== "LI" && !contactTarget(el.getAttribute("href") || "")) continue;
     const raw = el.getAttribute("href")?.trim() || "";
     const contact = contactTarget(raw);
+    if (contact && contacts.has(contact)) continue;
+    if (contact) contacts.add(contact);
+    if (el.tagName === "H1" && (!source || new URL(source).pathname !== "/")) continue;
     const label = contact ? "" : [...el.childNodes].map((child) => {
       if (!(child instanceof Element)) return child.textContent || "";
       if (child.matches("a[href]")) return contactTarget(child.getAttribute("href") || "") ? "" : child.textContent || "";
@@ -71,7 +77,7 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
     if ((!label && !contact) || /^(?:©|copyright\b|all rights reserved[.!]?$)/i.test(label)) continue;
     const url = contact || cleanImportedLink(raw, source);
     const link = el.tagName === "A" && !!url && safeLink(url);
-    const cardHeading = link && !contact && el.querySelector("h2,h3,h4,h5,h6");
+    const cardHeading = link && !contact && el.querySelector("p,[class*=description],[class*=excerpt]") && el.querySelector("h2,h3,h4,h5,h6,[class*=title],strong");
     if (cardHeading) {
       importedCards.add(el);
       if (!grid || grid.children.length >= 40) {
@@ -80,7 +86,7 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
         section = undefined;
       }
       const cardTitle = cardHeading.textContent?.trim() || label;
-      const details = Array.from(el.querySelectorAll("p,small,time,[class*=category],[class*=badge],[class*=read-time]"))
+      const details = Array.from(el.querySelectorAll("p,small,time,[class*=description],[class*=excerpt],[class*=category],[class*=badge],[class*=read-time]"))
         .filter((element) => !element.contains(cardHeading))
         .map((element) => element.textContent?.trim() ?? "")
         .filter((value, index, values) => value && value !== cardTitle && values.indexOf(value) === index)
@@ -95,7 +101,7 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
       });
       continue;
     }
-    const heading = /^H[23]$/.test(el.tagName);
+    const heading = /^H[123]$/.test(el.tagName);
     const node = newElement(link ? "Button" : heading ? "Heading" : "Text");
     const text = contact === "phone" ? (language === "ur" ? "کال کریں" : "Call us")
       : contact === "whatsapp" ? (language === "ur" ? "واٹس ایپ کریں" : "Message on WhatsApp") : label;

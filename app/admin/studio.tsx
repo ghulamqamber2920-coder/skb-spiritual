@@ -239,8 +239,11 @@ export default function Studio({
     : selected;
   const refs = used(site);
   const issue = publicationIssue(site);
+  const home = (tab === "Dashboard" || tab === "sections") ? site.sections.find((row) => row.id === "imported-home" && row.layout) : undefined;
   function editPreviewPage(patch: Partial<Item>) {
-    if (tab === "Import" && importDraft) {
+    if (home && patch.layout) {
+      change({ sections: site.sections.map((row) => row.id === home.id ? { ...row, layout: patch.layout } : row) });
+    } else if (tab === "Import" && importDraft) {
       setImportDraft({ ...importDraft, ...patch });
     } else if (stagedImport && x && patch.layout) {
       setStagedBody({ entryId: x.id, draft: { ...stagedImport, ...patch } });
@@ -912,7 +915,7 @@ export default function Studio({
           </fieldset>
           {show && (
             <section className="live-preview-pane" aria-label="Live draft website preview">
-              <Preview onEditLayout={(layout: LayoutElement[]) => editPreviewPage({ layout })} onEditPage={tab === "Import" || (tab !== "Builder" && selected) ? editPreviewPage : undefined} selectedBlock={selectedBlock} onSelectBlock={((tab === "Import" && importDraft?.layout) || (tab !== "Builder" && pagePreview?.layout)) ? setSelectedBlock : undefined} site={site} page={tab === "Import" ? importDraft : tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : pagePreview} year={year} />
+              <Preview homepageLayout={home?.layout} onEditLayout={(layout: LayoutElement[]) => editPreviewPage({ layout })} onEditPage={tab === "Import" || (tab !== "Builder" && selected) ? editPreviewPage : undefined} selectedBlock={selectedBlock} onSelectBlock={((tab === "Import" && importDraft?.layout) || (tab !== "Builder" && pagePreview?.layout) || home?.layout) ? setSelectedBlock : undefined} site={site} page={tab === "Import" ? importDraft : tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : pagePreview} year={year} />
             </section>
           )}
         </div>

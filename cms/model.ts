@@ -79,7 +79,7 @@ export const item = z.object({
   group: pair,
   blocks: z.array(block).max(100).default([]),
   layout: layout.optional(),
-  presentation: z.literal("prayer-guide").optional(),
+  presentation: z.enum(["prayer-guide", "imported-home"]).optional(),
   ...seo,
 });
 export type Item = z.infer<typeof item>;
