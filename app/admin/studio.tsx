@@ -31,7 +31,7 @@ const titles = {
   Dashboard: "Dashboard",
   Builder: "Visual layout builder",
   Leads: "Website leads",
-  Import: "Import HTML",
+  Import: "Import a page",
   sections: "Homepage editor",
   pages: "Page manager",
   services: "Services manager",
@@ -121,6 +121,7 @@ export default function Studio({
   email: string;
   year: number;
 }) {
+  const [importDraft, setImportDraft] = useState<Item>();
   const [builderPage, setBuilderPage] = useState<Item>();
   const [undo, setUndo] = useState<Site[]>([]);
   const [redo, setRedo] = useState<Site[]>([]);
@@ -436,7 +437,7 @@ export default function Studio({
         <div className={show ? "panes live-editor-layout" : "single"}>
           <fieldset disabled={busy} className="editor">
             {tab === "Leads" && <Leads />}
-            {tab === "Import" && <ImportDocument site={site} change={change} />}
+            {tab === "Import" && <ImportDocument site={site} change={change} draft={importDraft} setDraft={setImportDraft} />}
             {tab === "Builder" && <LayoutEditor site={site} change={change} previewTarget={setBuilderPage} />}
             {tab === "Dashboard" && (
               <div className="quick-start">
@@ -861,7 +862,7 @@ export default function Studio({
           </fieldset>
           {show && (
             <section className="live-preview-pane" aria-label="Live draft website preview">
-              <Preview site={site} page={tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : selected} year={year} />
+              <Preview site={site} page={tab === "Import" ? importDraft : tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : selected} year={year} />
             </section>
           )}
         </div>
