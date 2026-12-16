@@ -1528,3 +1528,18 @@ a:focus-visible {
   outline: 1px dashed #bc984a;
   outline-offset: -1px;
 }
+
+.website .prayer-guide-layout .reading > .layout-element:first-of-type > .layout-columns {
+  grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
+  align-items: start;
+}
+.website .prayer-guide-layout .reading > .layout-element:first-of-type > .layout-columns > .layout-element:last-child .layout-element {
+  border: 1px solid var(--border, #e6ded0);
+}
+.website .prayer-guide-layout .reading > .layout-element:last-child {
+  background: var(--ivory, #f7f3e9);
+  border: 1px solid var(--border, #e6ded0);
+}
+@media (max-width: 767px) {
+  .website .prayer-guide-layout .reading > .layout-element:first-of-type > .layout-columns { grid-template-columns: minmax(0, 1fr); }
+}

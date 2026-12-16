@@ -235,7 +235,7 @@ export default function Studio({
     group && routes.some((k) => k === group) && detail ? x : undefined;
   const stagedImport = x && stagedBody?.entryId === x.id ? stagedBody.draft : undefined;
   const pagePreview = selected && stagedImport
-    ? { ...selected, layout: stagedImport.layout, blocks: [] }
+    ? { ...selected, layout: stagedImport.layout, presentation: stagedImport.presentation, blocks: [] }
     : selected;
   const refs = used(site);
   const issue = publicationIssue(site);

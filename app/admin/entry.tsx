@@ -1,3 +1,4 @@
+import { prayerPageDraft } from "@/cms/prayer-page-layout";
 import { ImportDocument } from "./import-document";
 import { Site, Group, Item, routes, block, incomplete } from "@/cms/model";
 import { Field, Both, Check, Pick, Color, Contrast } from "./fields";
@@ -59,8 +60,11 @@ export function Entry({
         {pair("extra", "Displayed heading · optional")}
         {pair("description", "Description")}
         <Field name="URL slug" value={x.slug} set={(slug) => update({ slug })} />
+        {x.slug === "salat-al-istikhara" && <button type="button" onClick={() => setImportDraft(prayerPageDraft(x, site))}>
+          Preview rebuilt Salat al-Istikhara layout
+        </button>}
         <ImportDocument site={site} draft={importDraft} setDraft={setImportDraft}
-          replace={(draft) => update({ layout: draft.layout, blocks: [] })} />
+          replace={(draft) => update({ layout: draft.layout, presentation: draft.presentation, blocks: [] })} />
       </section> : pair("title", link ? "Link text" : "Heading")}
       {fixedForm && (
         <p>

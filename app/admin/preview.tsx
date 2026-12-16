@@ -10,6 +10,17 @@ function editNodes(nodes: LayoutElement[], id: string, edit: (node: LayoutElemen
     node.children.length ? [{ ...node, children: editNodes(node.children, id, edit) }] : [node]);
 }
 
+function moveBlock(nodes: LayoutElement[], id: string, direction: -1 | 1): LayoutElement[] {
+  const index = nodes.findIndex((node) => node.id === id);
+  if (index < 0) return nodes.map((node) => node.children.length
+    ? { ...node, children: moveBlock(node.children, id, direction) } : node);
+  const next = index + direction;
+  if (next < 0 || next >= nodes.length) return nodes;
+  const reordered = [...nodes];
+  [reordered[index], reordered[next]] = [reordered[next], reordered[index]];
+  return reordered;
+}
+
 function findBlock(nodes: LayoutElement[], id: string): LayoutElement | undefined {
   for (const node of nodes) {
     if (node.id === id) return node;
@@ -108,6 +119,11 @@ export function Preview({
       {active && onEditLayout && <section className="preview-block-editor" aria-label="Edit selected block">
         <div className="tools">
           <strong>{active.type === "Container" ? "Edit section" : "Edit " + active.type.toLowerCase()}</strong>
+          <button type="button" onClick={() => { if (nodes) onEditLayout(moveBlock(nodes, active.id, -1)); }}>Move up</button>
+          <button type="button" onClick={() => { if (nodes) onEditLayout(moveBlock(nodes, active.id, 1)); }}>Move down</button>
+          <button type="button" onClick={() => {
+            if (confirm("Remove this block from the draft?") && apply(() => [])) onSelectBlock?.("");
+          }}>Remove</button>
           <button type="button" onClick={() => { setEditError(""); onSelectBlock?.(""); }}>Done</button>
         </div>
         {["Heading", "Text", "Button", "Popup"].includes(active.type) &&
@@ -121,6 +137,10 @@ export function Preview({
               ? [{ ...node, children: [...node.children, photo] }]
               : [node, photo])) onSelectBlock?.(photo.id);
           }} />}
+        <label>Block background
+          <input type="color" value={active.background || site.theme.ivory}
+            onChange={(event) => apply((node) => [{ ...node, background: event.target.value }])} />
+        </label>
         {editError && <p role="alert">{editError}</p>}
       </section>}
       <div ref={box} className="viewport" data-device={width}>
@@ -159,11 +179,25 @@ export function Preview({
                 }
                 if (!onSelectBlock) return;
                 const id = (event.target as HTMLElement).closest?.("[data-layout-id]")?.getAttribute("data-layout-id");
-                if (!id) return;
+                if (!id || target.isContentEditable) return;
                 event.preventDefault();
                 event.stopPropagation();
                 onSelectBlock(id);
                 setEditError("");
+                const node = nodes && findBlock(nodes, id);
+                const copy = target.closest<HTMLElement>("h2, p, a");
+                if (!node || !copy || !onEditLayout || !["Heading", "Text", "Button"].includes(node.type)) return;
+                if (copy.isContentEditable) return;
+                const previous = copy.textContent ?? "";
+                copy.contentEditable = "plaintext-only";
+                copy.focus();
+                copy.addEventListener("blur", () => {
+                  const value = (copy.innerText || copy.textContent || "").slice(0, 12000);
+                  copy.contentEditable = "false";
+                  if (copy.textContent !== previous || copy.childElementCount) copy.textContent = previous;
+                  if (value !== previous && nodes)
+                    onEditLayout(editNodes(nodes, id, (block) => [{ ...block, text: { ...block.text, [lang]: value } }]));
+                }, { once: true });
               }}>
               {selectedBlock && onSelectBlock && /^[a-z0-9-]+$/.test(selectedBlock) && <style>{
                 `.layout-preview-editor [data-layout-id="${selectedBlock}"] { outline: 3px solid #bc984a; outline-offset: -3px; }`

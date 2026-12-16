@@ -587,7 +587,7 @@ export default function Website({
               </div>
             </div>
           </div>
-          <div className={"container interior " + (library ? "library" : "")}>
+          <div className={"container interior " + (page.presentation === "prayer-guide" && page.layout ? "library prayer-guide-layout" : library ? "library" : "")}>
             <article
               className={
                 "reading " +
@@ -684,7 +684,7 @@ export default function Website({
                 </div>
               )}
             </article>
-            {!library && side}
+            {!library && !(page.presentation === "prayer-guide" && page.layout) && side}
           </div>
         </>
       ) : (
