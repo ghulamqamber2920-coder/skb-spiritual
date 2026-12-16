@@ -1,3 +1,4 @@
+import { cleanImportedLink, stripTrackingText } from "./import-privacy";
 import { cleanImportedText, type ImportIdentity } from "./import-identity";
 import { newElement, type LayoutElement } from "./layout";
 import { bi, item, safeLink, type Item } from "./model";
@@ -24,10 +25,19 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
     sourceBrand: identity.sourceBrand?.trim() || metadata('meta[property="og:site_name"], meta[name="application-name"]'),
     sourceOwner: identity.sourceOwner?.trim() || metadata('meta[name="author"]'),
   };
-  const clean = (value: string) => sourceIdentity ? cleanImportedText(value, sourceIdentity) : value;
-  const title = (content.querySelector("h1")?.textContent || content.querySelector("title")?.textContent || "Imported page").trim().slice(0, 200);
-  content.querySelectorAll("script,style,iframe,form,nav,header,footer,aside,noscript,template").forEach((node) => node.remove());
+  const clean = (value: string) => {
+    const text = stripTrackingText(value);
+    return sourceIdentity ? cleanImportedText(text, sourceIdentity) : text;
+  };
+  content.querySelectorAll([
+    "head", "meta", "link", "title", "script", "style", "iframe", "embed", "object",
+    "form", "nav", "header", "footer", "aside", "noscript", "template",
+    "[role=banner]", "[role=contentinfo]", ".site-footer", ".site-header",
+    ".site-copyright", ".footer-copyright", "#copyright",
+  ].join(",")).forEach((node) => node.remove());
   const root = content.querySelector("main") || content.querySelector("article") || content;
+  const fallbackTitle = source && new URL(source).pathname.split("/").filter(Boolean).at(-1)?.replace(/-/g, " ");
+  const title = (root.querySelector("h1")?.textContent?.trim() || fallbackTitle || "Imported page").slice(0, 200);
   const local = (text: string) => language === "en" ? bi(text, "") : bi("", text);
   const nodes: LayoutElement[] = [];
   let section: LayoutElement | undefined;
@@ -58,11 +68,8 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
       });
       return copy.textContent || "";
     }).join("").trim().slice(0, 12000);
-    if (!label && !contact) continue;
-    let url = contact || raw;
-    if (!contact && source && raw) {
-      try { url = new URL(raw, source).href; } catch { url = ""; }
-    }
+    if ((!label && !contact) || /^(?:©|copyright\b|all rights reserved[.!]?$)/i.test(label)) continue;
+    const url = contact || cleanImportedLink(raw, source);
     const link = el.tagName === "A" && !!url && safeLink(url);
     const cardHeading = link && !contact && el.querySelector("h2,h3,h4,h5,h6");
     if (cardHeading) {

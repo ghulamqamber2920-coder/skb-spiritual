@@ -64,7 +64,8 @@ export function SiteImport({ onCreate }: { onCreate: (site: Site) => void }) {
 
   return <section className="site-import-flow">
     <h2>Import a website</h2>
-    <p>Create a private demo from a website you have permission to reuse.</p>
+    <p>Create a private draft from a website you have permission to reuse.</p>
+    <p className="import-cleanup-note">Source scripts, SEO tags, trackers and site copyright footers are excluded. Set your own SEO and tracking IDs in the demo’s settings.</p>
     <div className="tools" role="group" aria-label="Import source">
       <button type="button" disabled={busy} aria-pressed={mode === "zip"} onClick={() => { setMode("zip"); setResult(undefined); setStatus(""); }}>Upload ZIP</button>
       <button type="button" disabled={busy} aria-pressed={mode === "url"} onClick={() => { setMode("url"); setResult(undefined); setStatus(""); }}>Scan URL</button>

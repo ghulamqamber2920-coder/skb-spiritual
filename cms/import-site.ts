@@ -28,7 +28,7 @@ export async function importWebsite(
     settings: {
       ...built.settings, ...contacts, brand, language: "en", og: "", canonical: "",
       email: "", location: bi("", ""), tagline: bi("", ""), footer: bi("", ""),
-      copyright: brand, verification: "", analytics: "", ads: "", pixel: "",
+      copyright: brand, sitemap: false, nofollow: true, verification: "", analytics: "", ads: "", pixel: "",
       seoTitle: brand, seoDescription: brand, noindex: true,
     },
   });
