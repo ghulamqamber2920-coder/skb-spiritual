@@ -390,3 +390,7 @@
 .studio .preview-fullscreen .viewport {height:850px;}
 @media(max-width:1180px){.studio .live-editor-layout{grid-template-columns:minmax(0,1fr)}.studio .live-editor-layout>.editor{max-height:none;overflow:visible}.studio .live-preview-pane{position:relative;top:auto}}
 @media(max-width:650px){.studio .preview-device-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.studio .preview-heading{flex-wrap:wrap}.studio .preview-fullscreen{inset:4px!important}.studio .preview .viewport{height:650px}}
+
+.layout-tree { display: grid; gap: 10px; margin: 12px 0; }
+.layout-tree fieldset { min-width: 0; border: 1px solid #b9c9c1; border-radius: 8px; padding: 10px; }
+.layout-editor > label, .layout-tree label { display: grid; gap: 4px; margin-block: 8px; }

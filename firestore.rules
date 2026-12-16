@@ -57,6 +57,15 @@ service cloud.firestore {
       allow delete: if asset(name) && owner() && !published(name)
         && free(name,'draft') && free(name,'live') && free(name,'previous') && free(name,'archive');
     }
+    match /leads/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','message','consent','created'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.message is string && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.consent == true && request.resource.data.created == request.time;
+      allow get, list, delete: if owner();
+    }
     match /published/site {
       allow get: if true;
       allow create, update: if owner() && content(request.resource.data)

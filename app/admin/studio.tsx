@@ -20,12 +20,18 @@ import { authentication } from "@/cms/firebase";
 import { reset } from "./login";
 import { Both, Check, Color, Contrast, Field, Pick } from "./fields";
 import { Entry } from "./entry";
+import { LayoutEditor } from "./layout-editor";
+import { Leads } from "./leads";
+import { ImportDocument } from "./import-document";
 import { Preview } from "./preview";
 import { renameBrand } from "@/cms/brand";
-import type { Pair } from "@/cms/model";
+import type { Pair, Item } from "@/cms/model";
 
 const titles = {
   Dashboard: "Dashboard",
+  Builder: "Visual layout builder",
+  Leads: "Website leads",
+  Import: "Import HTML",
   sections: "Homepage editor",
   pages: "Page manager",
   services: "Services manager",
@@ -115,6 +121,9 @@ export default function Studio({
   email: string;
   year: number;
 }) {
+  const [builderPage, setBuilderPage] = useState<Item>();
+  const [undo, setUndo] = useState<Site[]>([]);
+  const [redo, setRedo] = useState<Site[]>([]);
   const [state, set] = useState<State>(),
     [tab, select] = useState<Tab>("Dashboard"),
     [index, choose] = useState(0),
@@ -209,9 +218,22 @@ export default function Studio({
   const refs = used(site);
   const issue = publicationIssue(site);
   function change(patch: Partial<Site>) {
+    setUndo((history) => [...history.slice(-29), site]);
+    setRedo([]);
     set({ ...state!, site: { ...site, ...patch } });
     mark(true);
     say("Unsaved changes");
+  }
+  function replay(direction: "undo" | "redo") {
+    const back = direction === "undo";
+    const history = back ? undo : redo;
+    const next = history.at(-1);
+    if (!next) return;
+    (back ? setUndo : setRedo)(history.slice(0, -1));
+    (back ? setRedo : setUndo)((items) => [...items, site]);
+    set({ ...state!, site: next });
+    mark(true);
+    say(back ? "Undone" : "Redone");
   }
   function media(i: number, patch: Partial<Media>) {
     change({
@@ -280,6 +302,8 @@ export default function Studio({
       }
       const data: State = await request("load");
       set(data);
+      setUndo([]);
+      setRedo([]);
       mark(false);
       if (file) {
         search("");
@@ -347,10 +371,10 @@ export default function Studio({
         <nav aria-label="Admin navigation">
           {([
             ["Overview", ["Dashboard", "Website", "Contact"]],
-            ["Website content", ["sections", "pages", "services", "articles", "Media"]],
-            ["Design", ["Theme", "menu", "footer"]],
+            ["Website content", ["sections", "pages", "services", "articles", "Media", "Import"]],
+            ["Design", ["Builder", "Theme", "menu", "footer"]],
             ["More content", ["videos", "testimonials", "faqs", "steps", "highlights"]],
-            ["Marketing & account", ["SEO", "Languages", "social", "Ads", "Profile"]],
+            ["Marketing & account", ["Leads", "SEO", "Languages", "social", "Ads", "Profile"]],
           ] as [string, Tab[]][]).map(([heading, tabs]) => (
             <details key={heading} open={tabs.includes(tab) || heading === "Overview"}>
               <summary>{heading}</summary>
@@ -374,6 +398,8 @@ export default function Studio({
             <h1>{titles[tab]}</h1>
           </div>
           <div className="tools">
+            <button disabled={busy || !undo.length} onClick={() => replay("undo")}>Undo</button>
+            <button disabled={busy || !redo.length} onClick={() => replay("redo")}>Redo</button>
             <button onClick={() => preview(!show)}>
               {show ? "Hide live preview" : "Show live preview"}
             </button>
@@ -409,11 +435,15 @@ export default function Studio({
         )}
         <div className={show ? "panes live-editor-layout" : "single"}>
           <fieldset disabled={busy} className="editor">
+            {tab === "Leads" && <Leads />}
+            {tab === "Import" && <ImportDocument site={site} change={change} />}
+            {tab === "Builder" && <LayoutEditor site={site} change={change} previewTarget={setBuilderPage} />}
             {tab === "Dashboard" && (
               <div className="quick-start">
                 <h2>What would you like to update?</h2>
                 <p>Choose a section below. Save your changes, then publish when ready.</p>
                 <div className="quick-actions">
+                  <button type="button" onClick={() => { setBuilderPage(undefined); go("Builder"); }}>Visual layout builder</button>
                   <button type="button" onClick={() => go("Website")}>Business name & details</button>
                   <button type="button" onClick={() => go("sections")}>Homepage</button>
                   <button type="button" onClick={() => go("services")}>Services & child pages</button>
@@ -764,6 +794,7 @@ export default function Studio({
             )}
             {tab === "Website" && (
               <BrandRename
+                key={JSON.stringify(c.brand)}
                 current={c.brand}
                 onApply={(next) => {
                   if (!confirm("Update the business name across all website text, pages, SEO and templates in the draft? Review the preview before publishing.")) return;
@@ -830,7 +861,7 @@ export default function Studio({
           </fieldset>
           {show && (
             <section className="live-preview-pane" aria-label="Live draft website preview">
-              <Preview site={site} page={selected} year={year} />
+              <Preview site={site} page={tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : selected} year={year} />
             </section>
           )}
         </div>
@@ -841,7 +872,7 @@ export default function Studio({
 
 function BrandRename({ current, onApply }: { current: Pair; onApply: (next: Pair) => void }) {
   const [next, setNext] = useState<Pair>(current);
-  useEffect(() => setNext(current), [current.en, current.ur]);
+
   const changed = next.en.trim() !== current.en || next.ur.trim() !== current.ur;
   return (
     <section aria-label="Global business name">

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { layout, studioLayout } from "./layout.ts";
 
 const text = z.string().max(12000).default("");
 export const pair = z.object({ en: text, ur: text }).prefault({});
@@ -77,6 +78,7 @@ export const item = z.object({
   date: z.iso.date().or(z.literal("")).default(""),
   group: pair,
   blocks: z.array(block).max(100).default([]),
+  layout: layout.optional(),
   ...seo,
 });
 export type Item = z.infer<typeof item>;
@@ -179,6 +181,7 @@ export const routes = ["pages", "services", "articles"] as const;
 const rows = z.array(item).max(150);
 export const schema = z.object({
   layoutVersion: z.number().int().optional(),
+  studio: studioLayout,
   settings,
   theme,
   media: z.array(media).max(250),
@@ -189,10 +192,21 @@ export const schema = z.object({
 });
 export type Site = z.infer<typeof schema>;
 export const documents = (s: Site) => routes.flatMap((k) => s[k]);
+export function layoutNodes(s: Site) {
+  const flatten = (nodes: import("./layout.ts").LayoutElement[]): import("./layout.ts").LayoutElement[] =>
+    nodes.flatMap((node) => [node, ...flatten(node.children)]);
+  return [
+    ...flatten(s.studio?.header ?? []),
+    ...flatten(s.studio?.footer ?? []),
+    ...(s.studio?.templates ?? []).flatMap((template) => flatten(template.nodes)),
+    ...groups.flatMap((group) => s[group].flatMap((row) => flatten(row.layout ?? []))),
+  ];
+}
 export function used(s: Site) {
   return new Set(
     [
       s.settings.og,
+      ...layoutNodes(s).map((node) => node.image),
       ...groups.flatMap((k) =>
         s[k].flatMap((x) => [x.image, x.og, ...x.blocks.map((b) => b.image)]),
       ),
@@ -200,7 +214,10 @@ export function used(s: Site) {
   );
 }
 export function project(s: Site) {
-  const out = { ...s };
+  const { studio, ...base } = s;
+  const out: Site = { ...base, ...(studio && (studio.header !== undefined || studio.footer !== undefined)
+    ? { studio: { ...(studio.header !== undefined ? { header: studio.header } : {}),
+        ...(studio.footer !== undefined ? { footer: studio.footer } : {}) } } : {}) };
   for (const k of groups) out[k] = s[k].filter((x) => x.visible);
   const hidden = new Set([
     ...s.sections.filter((x) => !x.visible).map((x) => "#" + x.id),
@@ -271,7 +288,7 @@ export function problem(s: Site) {
       if (
         (k === "articles" || k === "pages") &&
         !x.description.en.trim() &&
-        !x.blocks.length
+        !x.blocks.length && !x.layout?.length
       )
         return name + ": add content";
       if (k === "services" && !x.image) return name + ": choose a photo";
@@ -288,6 +305,12 @@ export function problem(s: Site) {
         if (/^[#/]/.test(url) && !destinations.has(url))
           return name + ": missing destination " + url;
     }
+  for (const node of layoutNodes(s)) {
+    if (incomplete({ text: node.text }).length) return "Complete layout translation: " + node.id;
+    if (node.url && !safeLink(node.url)) return "Invalid layout link: " + node.id;
+    if (node.type === "Image" && !node.image) return "Choose layout image: " + node.id;
+    if (node.type === "Button" && !node.url) return "Choose layout button destination: " + node.id;
+  }
   for (const id of used(s)) {
     const m = s.media.find((m) => m.id === id);
     if (!m?.alt.en.trim() || !m.alt.ur.trim() || !m.license.trim())
@@ -301,6 +324,7 @@ export function publicationIssue(site: Site) {
 export function replaceImage(site: Site, from: string, to: string) {
   const draft = structuredClone(site);
   if (draft.settings.og === from) draft.settings.og = to;
+  for (const node of layoutNodes(draft)) if (node.image === from) node.image = to;
   for (const k of groups)
     for (const x of draft[k]) {
       if (x.image === from) x.image = to;

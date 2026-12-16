@@ -18,6 +18,8 @@ test("Default bilingual site can be published", () => {
 });
 test("Hidden entries and unused media stay private", () => {
   const s = site();
+  s.services[0].image = "private-test-image";
+  s.media.push({ ...s.media[0], id: "private-test-image" });
   s.services[0].visible = false;
   s.sections.find((x) => x.id === "services").visible = false;
   assert(!project(s).media.some((m) => m.id === s.services[0].image));
@@ -43,7 +45,7 @@ test("Publication checks translation gaps, destinations and metadata", () => {
   s.menu[0].url = "/missing";
   assert.match(publicationIssue(s), /destination/);
   s.menu[0].url = "/";
-  s.media[1].license = "";
+  s.media.find((m) => m.id === s.sections.find((x) => x.image).image).license = "";
   assert.match(publicationIssue(s), /license/);
 });
 test("Reject unsafe navigation, invalid contact values and script injections", () => {
@@ -93,4 +95,19 @@ test("New homepage sections survive draft publication and hidden links disappear
   s.pages.find((x) => x.slug === "guides").visible = false;
   assert(!project(s).menu.some((x) => x.url === "/guides"));
   assert.match(publicationIssue(s), /missing destination/);
+});
+
+test("Custom layouts survive publication and protect referenced media", async () => {
+  const { element } = await import("../cms/layout.ts");
+  const s = site();
+  const image = s.media[0].id;
+  const node = element.parse({ id: "test-image", type: "Image", image });
+  s.studio = { header: [element.parse({ id: "test-container", type: "Container", children: [node] })] };
+  assert.equal(schema.parse(s).studio.header[0].children[0].image, image);
+  assert(project(s).media.some((m) => m.id === image));
+  const next = replaceImage(s, image, "replacement");
+  assert.equal(next.studio.header[0].children[0].image, "replacement");
+  assert.equal(s.studio.header[0].children[0].image, image);
+  s.studio.header.push(node);
+  assert.equal(schema.safeParse(s).success, false);
 });

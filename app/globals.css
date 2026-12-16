@@ -1507,3 +1507,18 @@ a:focus-visible {
 .website .service-detail .feature-photo,.website .article-detail .feature-photo{width:100%;height:auto;max-height:460px;object-fit:cover;border-radius:var(--radius,16px);}
 .website .reading figure img{max-width:100%;height:auto;border-radius:12px;}
 @media(max-width:620px){.website .guide-grid{grid-template-columns:minmax(0,1fr);}}
+
+/* Custom Studio layouts */
+.layout-columns { display: grid; grid-template-columns: repeat(var(--layout-columns, 1), minmax(0, 1fr)); gap: 12px; }
+.layout-element { min-width: 0; box-sizing: border-box; }
+.layout-element img { max-width: 100%; height: auto; }
+.layout-element form { display: grid; gap: 12px; }
+.layout-element form label { display: grid; gap: 4px; }
+.layout-dialog { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0008; }
+.layout-dialog > div { background: white; color: #182c24; padding: 24px; width: min(90vw, 420px); border-radius: 12px; }
+.layout-device-mobile { display: none; }
+@media (max-width: 767px) {
+  .layout-columns { grid-template-columns: 1fr; }
+  .layout-device-desktop { display: none; }
+  .layout-device-mobile { display: block; }
+}

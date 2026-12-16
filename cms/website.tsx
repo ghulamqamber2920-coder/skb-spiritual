@@ -22,6 +22,7 @@ import {
 import { Item, Site, Pair, safeLink, publicPath } from "./model";
 import { RequestForm, Questions, Carousel } from "./widgets";
 import { Consent } from "./consent";
+import { LayoutView } from "./layout-view";
 
 const icons = [
   BookOpen,
@@ -189,6 +190,11 @@ export default function Website({
     } as CSSProperties;
   }
   function section(x: Item) {
+    if (x.layout !== undefined) return (
+      <section key={x.id} id={x.id} style={styles(x)}>
+        <div className="container"><LayoutView nodes={x.layout} site={s} lang={l} preview={preview} /></div>
+      </section>
+    );
     const id = x.id,
       dua = get("dua");
     let content;
@@ -439,6 +445,7 @@ export default function Website({
     headerRGB[0] * 0.299 + headerRGB[1] * 0.587 + headerRGB[2] * 0.114 < 140;
   return (
     <main className="website" style={vars} lang={l} dir={ur ? "rtl" : "ltr"}>
+      {s.studio?.header !== undefined ? <header><LayoutView nodes={s.studio.header} site={s} lang={l} preview={preview} /></header> : <>
       {bar && (
         <div className="announce">
           <div className="container">
@@ -560,6 +567,7 @@ export default function Website({
           </button>
         </div>
       </header>
+      </>}
       {page ? (
         <>
           <div className="page-title">
@@ -590,6 +598,7 @@ export default function Website({
                     : "")
               }
             >
+              {page.layout !== undefined ? <LayoutView nodes={page.layout} site={s} lang={l} preview={preview} /> : <>
               {photo(page.image)}
               <p>{t(page.description)}</p>
               {page.blocks.map((b, i) => {
@@ -643,6 +652,7 @@ export default function Website({
                 }
               })}
               {action(page)}
+              </>}
               {page.id === "guides" &&
                 Array.from(new Set(s.articles.map((x) => t(x.category)))).map(
                   (k) => (
@@ -677,7 +687,7 @@ export default function Website({
       ) : (
         s.sections.map(section)
       )}
-      <footer>
+      {s.studio?.footer !== undefined ? <footer><LayoutView nodes={s.studio.footer} site={s} lang={l} preview={preview} /></footer> : <footer>
         <div className="container columns">
           <div>
             <MoonStar size={42} />
@@ -732,7 +742,7 @@ export default function Website({
           </span>
           <span>{t(c.disclaimer)}</span>
         </div>
-      </footer>
+      </footer>}
       {(c.floating || c.bottom) && (
         <div
           className={
