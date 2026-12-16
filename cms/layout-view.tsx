@@ -23,7 +23,9 @@ function LayoutPart({ node: n, site, lang, preview }: {
   };
   const href = !safeLink(n.url) ? undefined : n.url === "whatsapp"
     ? "https://wa.me/" + site.settings.whatsapp.slice(1)
-    : n.url === "phone" ? "tel:" + site.settings.telephone : n.url || undefined;
+    : n.url === "phone" ? "tel:" + site.settings.telephone
+    : n.url.startsWith("/") ? (lang === "ur" ? "/ur" : "") + publicPath(site, n.url.slice(1))
+    : n.url || undefined;
   const image = site.media.find((m) => m.id === n.image);
   let content;
   switch (n.type) {

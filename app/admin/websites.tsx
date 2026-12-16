@@ -5,6 +5,7 @@ import { built } from "@/cms/content";
 import { bi, groups, item, schema, type Site } from "@/cms/model";
 import { newElement } from "@/cms/layout";
 import { renameBrand } from "@/cms/brand";
+import { SiteImport } from "./site-import";
 import Studio from "./studio";
 
 type DemoSite = { id: string; site: Site };
@@ -89,6 +90,11 @@ export default function Websites({ email, year, uid }: {
           </select></label>
           <button type="submit">Create demo website</button>
         </form>
+        <SiteImport onCreate={(site) => {
+          const id = crypto.randomUUID();
+          save(id, site);
+          setScreen(id);
+        }} />
         <p role="status">{error}</p>
       </div>
     </div>

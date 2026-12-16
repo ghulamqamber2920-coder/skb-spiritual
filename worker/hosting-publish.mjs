@@ -23,7 +23,7 @@ export default {
     const reply = (status) => new Response(null, { status, headers });
 
     const path = new URL(request.url).pathname;
-    if (path !== "/publish" && path !== "/import") return reply(404);
+    if (!["/publish", "/import", "/site-page"].includes(path)) return reply(404);
     if (request.method === "OPTIONS") {
       headers["Access-Control-Allow-Methods"] = "POST";
       headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type";
@@ -48,9 +48,9 @@ export default {
       });
       if (owner.status === 401 || owner.status === 403) return reply(owner.status);
       if (!owner.ok) { headers["X-SKB-Release-Error"] = "firebase-" + owner.status; return reply(502); }
-      if (path === "/import") {
+      if (path !== "/publish") {
         await owner.body?.cancel();
-        return await importArticle(command?.url, headers);
+        return await importArticle(command?.url, headers, path === "/site-page");
       }
       const { fields } = await owner.json();
       if (Number(fields?.revision?.integerValue) !== revision) return reply(409);
@@ -81,20 +81,26 @@ export default {
   },
 };
 
-async function importArticle(source, headers) {
+async function importArticle(source, headers, wholeSite) {
   const respond = (body, status) => Response.json(body, { status, headers });
   if (typeof source !== "string" || source.length > 1000)
     return respond({ error: "Enter a valid guide URL." }, 400);
-  const url = new URL(source);
-  if (url.origin !== "https://istikharatoday.com" || url.username || url.password ||
-      !/^\/guides\/[a-z0-9-]+\/?$/.test(url.pathname))
-    return respond({ error: "This test supports Istikhara Today guide URLs." }, 400);
+  let url;
+  try { url = new URL(source); } catch { return respond({ error: "Enter a valid HTTPS address." }, 400); }
+  const supported = wholeSite
+    ? ["https://istikharatoday.com", "https://rohanischolar.org", "https://skb-spiritual.web.app"].includes(url.origin)
+      && (/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/i.test(url.pathname) || url.pathname === "/sitemap.xml")
+      && !/^\/(admin|api|fallback)(?:\/|$)/i.test(url.pathname)
+    : url.origin === "https://istikharatoday.com" && /^\/guides\/[a-z0-9-]+\/?$/.test(url.pathname);
+  if (!supported || url.username || url.password || url.search || url.hash)
+    return respond({ error: "This source or address is outside the supported import sites." }, 400);
+  const sitemap = wholeSite && url.pathname === "/sitemap.xml";
   const page = await fetch(url.origin + url.pathname, {
     redirect: "manual",
     signal: AbortSignal.timeout(10000),
-    headers: { Accept: "text/html" },
+    headers: { Accept: sitemap ? "application/xml, text/xml" : "text/html" },
   });
-  if (!page.ok || !page.headers.get("content-type")?.includes("text/html") || !page.body) {
+  if (!page.ok || !page.headers.get("content-type")?.includes(sitemap ? "xml" : "text/html") || !page.body) {
     await page.body?.cancel();
     return respond({ error: "The source did not return HTML. Try the HTML file import." }, 422);
   }
