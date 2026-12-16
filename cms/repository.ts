@@ -95,6 +95,7 @@ async function load() {
   return {
     site: read(draft ?? live),
     revision: draft?.revision ?? 0,
+    publishedRevision: live?.revision ?? 0,
     modified: modified(draft),
     published: modified(live),
     previous: !!previous,
