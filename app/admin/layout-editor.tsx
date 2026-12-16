@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { elementTypes, newElement, type LayoutElement, type ElementType } from "@/cms/layout";
 import { bi, item, type Site, type Item, routes } from "@/cms/model";
 import { Both, Pick } from "./fields";
@@ -83,10 +83,26 @@ export function LayoutEditor({ site, change, previewTarget }: {
     </>}
   </section>;
 }
+export const LayoutSelection = createContext<{
+  id: string;
+  select: (id: string) => void;
+} | null>(null);
+
+function contains(node: LayoutElement, id: string): boolean {
+  return node.id === id || node.children.some((child) => contains(child, id));
+}
+
 export function Tree({ nodes, site, set, depth }: {
   nodes: LayoutElement[]; site: Site; set: (nodes: LayoutElement[]) => void; depth: number;
 }) {
-  const [selected, select] = useState("");
+  const [localSelection, selectLocal] = useState("");
+  const shared = useContext(LayoutSelection);
+  const selected = shared?.id ?? localSelection;
+  const select = shared?.select ?? selectLocal;
+  const selectedField = useRef<HTMLFieldSetElement>(null);
+  useEffect(() => {
+    selectedField.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [selected]);
   const [drag, setDrag] = useState("");
   const [type, setType] = useState<ElementType>("Text");
   const update = (i: number, patch: Partial<LayoutElement>) => set(nodes.map((n, j) => i === j ? { ...n, ...patch } : n));
@@ -97,14 +113,16 @@ export function Tree({ nodes, site, set, depth }: {
     set(next);
   }
   return <div className="layout-tree">
-    {nodes.map((n, i) => <fieldset key={n.id} draggable onDragStart={(e) => {
+    {nodes.map((n, i) => {
+      const expanded = n.id === selected || (!!shared && !!selected && contains(n, selected));
+      return <fieldset key={n.id} ref={n.id === selected ? selectedField : undefined} draggable onDragStart={(e) => {
       e.stopPropagation(); setDrag(n.id);
     }} onDragEnd={(e) => { e.stopPropagation(); setDrag(""); }} onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => { e.preventDefault(); e.stopPropagation(); move(nodes.findIndex((x) => x.id === drag), i); setDrag(""); }}>
-      <legend><button type="button" aria-expanded={selected === n.id} onClick={() => select(selected === n.id ? "" : n.id)}>
-        {n.type} · {n.text.en || n.text.ur || i + 1}
+      <legend><button type="button" aria-expanded={expanded} onClick={() => select(expanded ? "" : n.id)}>
+        {n.type === "Container" ? "Section" : n.type} · {n.text.en || n.text.ur || n.children[0]?.text.en || n.children[0]?.text.ur || i + 1}
       </button></legend>
-      {selected === n.id && <>
+      {expanded && <>
         <div className="tools">
           <button type="button" disabled={!i} onClick={() => move(i, i - 1)}>Up</button>
           <button type="button" disabled={i === nodes.length - 1} onClick={() => move(i, i + 1)}>Down</button>
@@ -117,7 +135,15 @@ export function Tree({ nodes, site, set, depth }: {
             <option value="whatsapp">WhatsApp</option><option value="inbox">Website leads inbox</option>
           </select>
         </label>}
-        {n.type === "Button" && <label>Destination<input value={n.url} onChange={(e) => update(i, { url: e.target.value })} /></label>}
+        {n.type === "Button" && <>
+          <label>Destination<input value={n.url} onChange={(e) => update(i, { url: e.target.value })} /></label>
+          <div className="tools">
+            <button type="button" aria-pressed={n.url === "phone"} onClick={() => update(i, { url: "phone" })}>Use site phone</button>
+            <button type="button" aria-pressed={n.url === "whatsapp"} onClick={() => update(i, { url: "whatsapp" })}>Use site WhatsApp</button>
+          </div>
+          {n.url === "phone" && <small>{site.settings.telephone} · from Contact settings</small>}
+          {n.url === "whatsapp" && <small>{site.settings.whatsapp} · from Contact settings</small>}
+        </>}
         {(["background", "color"] as const).map((k) => <label key={k}>{k}
           <input value={n[k]} placeholder="#ffffff" onChange={(e) => update(i, { [k]: e.target.value })} />
         </label>)}
@@ -136,7 +162,7 @@ export function Tree({ nodes, site, set, depth }: {
         </select></label>
         {n.type === "Container" && depth < 5 && <Tree nodes={n.children} site={site} set={(children) => update(i, { children })} depth={depth + 1} />}
       </>}
-    </fieldset>)}
+    </fieldset>; })}
     <label>Element<select value={type} onChange={(e) => setType(e.target.value as ElementType)}>
       {elementTypes.map((v) => <option key={v}>{v}</option>)}
     </select></label>

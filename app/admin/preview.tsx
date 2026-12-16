@@ -7,10 +7,14 @@ export function Preview({
   site,
   page,
   year,
+  selectedBlock,
+  onSelectBlock,
 }: {
   site: Site;
   page?: Item;
   year: number;
+  selectedBlock?: string;
+  onSelectBlock?: (id: string) => void;
 }) {
   const [lang, language] = useState(site.settings.language);
   const [width, size] = useState(1280);
@@ -57,7 +61,7 @@ export function Preview({
           {lang === "en" ? "اردو" : "English"}
         </button>
       </div>
-      <div className="preview-browser-label">Draft preview · {width === 1280 ? "Desktop" : width === 820 ? "Tablet" : "Mobile"}</div>
+      <div className="preview-browser-label">Draft preview · {onSelectBlock && "Click a block to edit · "}{width === 1280 ? "Desktop" : width === 820 ? "Tablet" : "Mobile"}</div>
       <div ref={box} className="viewport" data-device={width}>
         <iframe
           title="Draft preview"
@@ -84,13 +88,27 @@ export function Preview({
         />
         {body &&
           createPortal(
+            <div className={onSelectBlock ? "layout-preview-editor" : undefined}
+              onClickCapture={(event) => {
+                if (!onSelectBlock) return;
+                const id = (event.target as HTMLElement).closest?.("[data-layout-id]")?.getAttribute("data-layout-id");
+                if (!id) return;
+                event.preventDefault();
+                event.stopPropagation();
+                onSelectBlock(id);
+                expand(false);
+              }}>
+              {selectedBlock && onSelectBlock && /^[a-z0-9-]+$/.test(selectedBlock) && <style>{
+                `.layout-preview-editor [data-layout-id="${selectedBlock}"] { outline: 3px solid #bc984a; outline-offset: -3px; }`
+              }</style>}
             <Website
               site={{ ...project(visibleSite), media: site.media }}
               language={lang}
               page={page}
               year={year}
               preview
-            />,
+            />
+            </div>,
             body,
           )}
       </div>

@@ -1522,3 +1522,9 @@ a:focus-visible {
   .layout-device-desktop { display: none; }
   .layout-device-mobile { display: block; }
 }
+
+.layout-preview-editor [data-layout-id] { cursor: pointer; }
+.layout-preview-editor [data-layout-id]:hover:not(:has([data-layout-id]:hover)) {
+  outline: 1px dashed #bc984a;
+  outline-offset: -1px;
+}

@@ -21,7 +21,7 @@ import { authentication } from "@/cms/firebase";
 import { reset } from "./login";
 import { Both, Check, Color, Contrast, Field, Pick } from "./fields";
 import { Entry } from "./entry";
-import { LayoutEditor } from "./layout-editor";
+import { LayoutEditor, LayoutSelection } from "./layout-editor";
 import { Leads } from "./leads";
 import { ImportDocument } from "./import-document";
 import { Preview } from "./preview";
@@ -127,6 +127,7 @@ export default function Studio({
   onWebsites: () => void;
 }) {
   const [stagedBody, setStagedBody] = useState<{ entryId: string; draft: Item }>();
+  const [selectedBlock, setSelectedBlock] = useState("");
   const [importDraft, setImportDraft] = useState<Item>();
   const [builderPage, setBuilderPage] = useState<Item>();
   const [undo, setUndo] = useState<Site[]>([]);
@@ -190,6 +191,7 @@ export default function Studio({
   }, [dirty]);
   function go(k: Tab) {
     setStagedBody(undefined);
+    setSelectedBlock("");
     select(k);
     choose(0);
     search("");
@@ -394,6 +396,7 @@ export default function Studio({
     );
   }
   return (
+    <LayoutSelection.Provider value={{ id: selectedBlock, select: setSelectedBlock }}>
     <main className="studio">
       <aside className="simple-sidebar">
         <strong>✦ SKB Admin</strong>
@@ -548,7 +551,7 @@ export default function Studio({
                     >
                       <button
                         aria-pressed={index === i}
-                        onClick={() => { setStagedBody(undefined); choose(i); view(true); }}
+                        onClick={() => { setStagedBody(undefined); setSelectedBlock(""); choose(i); view(true); }}
                       >
                         <span className="entry-title">{a.title.en || a.title.ur || a.id}</span>
                         {(a.slug || !a.visible) && <small>{a.slug && publicPath(site, a.slug)}{!a.visible && (a.slug ? " · Hidden draft" : "Hidden draft")}</small>}
@@ -899,12 +902,13 @@ export default function Studio({
           </fieldset>
           {show && (
             <section className="live-preview-pane" aria-label="Live draft website preview">
-              <Preview site={site} page={tab === "Import" ? importDraft : tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : pagePreview} year={year} />
+              <Preview selectedBlock={selectedBlock} onSelectBlock={((tab === "Import" && importDraft?.layout) || (tab !== "Builder" && pagePreview?.layout)) ? setSelectedBlock : undefined} site={site} page={tab === "Import" ? importDraft : tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : pagePreview} year={year} />
             </section>
           )}
         </div>
       </div>
     </main>
+    </LayoutSelection.Provider>
   );
 }
 
