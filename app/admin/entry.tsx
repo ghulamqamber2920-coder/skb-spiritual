@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { ImportDocument } from "./import-document";
 import { Site, Group, Item, routes, block, incomplete } from "@/cms/model";
 import { Field, Both, Check, Pick, Color, Contrast } from "./fields";
@@ -8,13 +7,16 @@ export function Entry({
   group: g,
   x,
   update,
+  importDraft,
+  setImportDraft,
 }: {
   site: Site;
   group: Group;
   x: Item;
   update: (v: Partial<Item>) => void;
+  importDraft?: Item;
+  setImportDraft: (draft?: Item) => void;
 }) {
-  const [importDraft, setImportDraft] = useState<Item>();
   const doc = routes.some((k) => k === g),
     section = g === "sections",
     link = ["menu", "footer", "social"].includes(g);
@@ -57,7 +59,7 @@ export function Entry({
         {pair("extra", "Displayed heading · optional")}
         {pair("description", "Description")}
         <Field name="URL slug" value={x.slug} set={(slug) => update({ slug })} />
-        <ImportDocument draft={importDraft} setDraft={setImportDraft}
+        <ImportDocument site={site} draft={importDraft} setDraft={setImportDraft}
           replace={(draft) => update({ layout: draft.layout, blocks: [] })} />
       </section> : pair("title", link ? "Link text" : "Heading")}
       {fixedForm && (

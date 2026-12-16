@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { authentication } from "@/cms/firebase";
+import { Tree } from "./layout-editor";
 import { ImportDocumentPreview } from "./import-preview";
 import { importDocument } from "@/cms/import-layout";
 import type { Item, Site } from "@/cms/model";
@@ -9,7 +10,7 @@ type ImportProps = {
   draft?: Item;
   setDraft: (draft?: Item) => void;
 } & (
-  { replace: (draft: Item) => void }
+  { replace: (draft: Item) => void; site: Site }
   | { site: Site; change: (patch: Partial<Site>) => void;
       onAdded: (group: "pages" | "articles", position: number) => void }
 );
@@ -45,7 +46,7 @@ export function ImportDocument(props: ImportProps) {
       const { html } = await response.json();
       setGroup("");
       setDraft(importDocument(html, lang, source.href));
-      setStatus("Review the imported text and links. Add any missing images in the visual builder.");
+      setStatus("Review the preview and organize the imported sections. Phone and WhatsApp links use your site settings.");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Import failed.");
     } finally { setBusy(false); }
@@ -90,8 +91,13 @@ export function ImportDocument(props: ImportProps) {
       if (file) void read(file);
       e.target.value = "";
     }} /></label>
+    {draft && <div className="import-organizer">
+      <h3>Organize imported sections</h3>
+      <p>Open a section to edit its blocks. Use the arrows to move it or Remove to discard it.</p>
+      <Tree key={draft.id} nodes={draft.layout ?? []} site={props.site}
+        set={(layout) => setDraft({ ...draft, layout })} depth={0} />
+    </div>}
     {draft && replace && <div className="tools">
-      <p>Ready to import: {draft.title[lang]} · {draft.layout?.length ?? 0} blocks</p>
       <button type="button" onClick={() => {
         if (!confirm("Replace the body of this draft with the imported content?")) return;
         replace(draft);

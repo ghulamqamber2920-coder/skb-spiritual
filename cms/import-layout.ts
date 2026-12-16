@@ -1,28 +1,60 @@
 import { newElement, type LayoutElement } from "./layout";
 import { bi, item, safeLink, type Item } from "./model";
 
+function contactTarget(raw: string): "phone" | "whatsapp" | undefined {
+  if (/^tel:/i.test(raw)) return "phone";
+  if (/^whatsapp:\/\/send(?:[/?]|$)/i.test(raw)) return "whatsapp";
+  try {
+    const url = new URL(raw.startsWith("//") ? "https:" + raw : raw);
+    if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) return;
+    if (["wa.me", "api.whatsapp.com", "web.whatsapp.com", "www.whatsapp.com", "whatsapp.com"].includes(url.hostname)
+        && (url.hostname === "wa.me" || /^\/send\/?$/.test(url.pathname))) return "whatsapp";
+  } catch { return; }
+}
+
 /** Import editorial content from an owner-provided HTML file. */
 export function importDocument(html: string, language: "en" | "ur", source?: string): Item {
   const doc = document.createElement("template");
   doc.innerHTML = html;
   const content = doc.content;
   const title = (content.querySelector("h1")?.textContent || content.querySelector("title")?.textContent || "Imported page").trim().slice(0, 200);
-  content.querySelectorAll("script,style,iframe,form,nav,header,footer,noscript,template").forEach((node) => node.remove());
+  content.querySelectorAll("script,style,iframe,form,nav,header,footer,aside,noscript,template").forEach((node) => node.remove());
   const root = content.querySelector("article") || content.querySelector("main") || content;
   const local = (text: string) => language === "en" ? bi(text, "") : bi("", text);
   const nodes: LayoutElement[] = [];
+  let section: LayoutElement | undefined;
+  function add(node: LayoutElement, heading: boolean) {
+    if (!section || heading || section.children.length >= 40) {
+      section = { ...newElement("Container"), padding: 18, margin: 12, radius: 12 };
+      nodes.push(section);
+    }
+    section.children.push(node);
+  }
   for (const el of Array.from(root.querySelectorAll("h2,h3,p,li,a[href]")).slice(0, 100)) {
-    if (el.closest("li") && el.tagName !== "LI") continue;
-    const text = (el.textContent || "").trim().slice(0, 12000);
-    if (!text) continue;
-    let url = el.getAttribute("href") || "";
-    if (source && url) {
-      try { url = new URL(url, source).href; } catch { url = ""; }
+    if (nodes.length >= 40) break;
+    if (el.closest("li") && el.tagName !== "LI" && !contactTarget(el.getAttribute("href") || "")) continue;
+    const raw = el.getAttribute("href")?.trim() || "";
+    const contact = contactTarget(raw);
+    const label = contact ? "" : [...el.childNodes].map((child) => {
+      if (!(child instanceof Element)) return child.textContent || "";
+      if (child.matches("a[href]")) return contactTarget(child.getAttribute("href") || "") ? "" : child.textContent || "";
+      const copy = child.cloneNode(true) as Element;
+      copy.querySelectorAll("a[href]").forEach((anchor) => {
+        if (contactTarget(anchor.getAttribute("href") || "")) anchor.remove();
+      });
+      return copy.textContent || "";
+    }).join("").trim().slice(0, 12000);
+    if (!label && !contact) continue;
+    let url = contact || raw;
+    if (!contact && source && raw) {
+      try { url = new URL(raw, source).href; } catch { url = ""; }
     }
     const link = el.tagName === "A" && !!url && safeLink(url);
-    nodes.push({ ...newElement(link ? "Button" : /^H[23]$/.test(el.tagName) ? "Heading" : "Text"),
-      text: local(text), url: link ? url : "" });
-    if (nodes.length >= 40) break;
+    const heading = /^H[23]$/.test(el.tagName);
+    const node = newElement(link ? "Button" : heading ? "Heading" : "Text");
+    const text = contact === "phone" ? (language === "ur" ? "کال کریں" : "Call us")
+      : contact === "whatsapp" ? (language === "ur" ? "واٹس ایپ کریں" : "Message on WhatsApp") : label;
+    add({ ...node, text: local(text), url: link ? url : "" }, heading);
   }
   if (!nodes.length) throw Error("No readable content found.");
   const id = "import-" + crypto.randomUUID();

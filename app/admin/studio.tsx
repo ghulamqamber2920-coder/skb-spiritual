@@ -126,6 +126,7 @@ export default function Studio({
   demo?: { site: Site; save: (site: Site) => void };
   onWebsites: () => void;
 }) {
+  const [stagedBody, setStagedBody] = useState<{ entryId: string; draft: Item }>();
   const [importDraft, setImportDraft] = useState<Item>();
   const [builderPage, setBuilderPage] = useState<Item>();
   const [undo, setUndo] = useState<Site[]>([]);
@@ -188,6 +189,7 @@ export default function Studio({
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
   function go(k: Tab) {
+    setStagedBody(undefined);
     select(k);
     choose(0);
     search("");
@@ -228,6 +230,10 @@ export default function Studio({
       .some((value) => value.toLowerCase().includes(query)));
   const selected =
     group && routes.some((k) => k === group) && detail ? x : undefined;
+  const stagedImport = x && stagedBody?.entryId === x.id ? stagedBody.draft : undefined;
+  const pagePreview = selected && stagedImport
+    ? { ...selected, layout: stagedImport.layout, blocks: [] }
+    : selected;
   const refs = used(site);
   const issue = publicationIssue(site);
   function change(patch: Partial<Site>) {
@@ -461,7 +467,7 @@ export default function Studio({
         <div className={show ? "panes live-editor-layout" : "single"}>
           <fieldset disabled={busy} className="editor">
             {tab === "Leads" && (demo ? <p>Lead collection is unavailable for browser-only demos.</p> : <Leads />)}
-            {tab === "Import" && <ImportDocument site={site} change={change} draft={importDraft} setDraft={setImportDraft} onAdded={(destination, position) => { go(destination); choose(position); }} />}
+            {tab === "Import" && <ImportDocument site={site} change={change} draft={importDraft} setDraft={(draft) => { setImportDraft(draft); if (draft) preview(true); }} onAdded={(destination, position) => { go(destination); choose(position); }} />}
             {tab === "Builder" && <LayoutEditor site={site} change={change} previewTarget={setBuilderPage} />}
             {tab === "Dashboard" && (
               <div className="quick-start">
@@ -542,7 +548,7 @@ export default function Studio({
                     >
                       <button
                         aria-pressed={index === i}
-                        onClick={() => { choose(i); view(true); }}
+                        onClick={() => { setStagedBody(undefined); choose(i); view(true); }}
                       >
                         <span className="entry-title">{a.title.en || a.title.ur || a.id}</span>
                         {(a.slug || !a.visible) && <small>{a.slug && publicPath(site, a.slug)}{!a.visible && (a.slug ? " · Hidden draft" : "Hidden draft")}</small>}
@@ -612,6 +618,11 @@ export default function Studio({
                 {x && (
                   <Entry
                     key={group + ":" + x.id}
+                    importDraft={stagedImport}
+                    setImportDraft={(draft) => {
+                      setStagedBody(draft ? { entryId: x.id, draft } : undefined);
+                      if (draft) { view(true); preview(true); }
+                    }}
                     site={site}
                     group={group}
                     x={x}
@@ -888,7 +899,7 @@ export default function Studio({
           </fieldset>
           {show && (
             <section className="live-preview-pane" aria-label="Live draft website preview">
-              <Preview site={site} page={tab === "Import" ? importDraft : tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : selected} year={year} />
+              <Preview site={site} page={tab === "Import" ? importDraft : tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : pagePreview} year={year} />
             </section>
           )}
         </div>
