@@ -518,13 +518,13 @@ export default function Studio({
               </>
             )}
             {group && (
-              <>
+              <section className="content-manager">
                 <div className="page-finder">
                   <label htmlFor="entry-search">Find a {tab === "articles" ? "blog article" : tab === "services" ? "service or child page" : "page or section"}</label>
                   <input id="entry-search" type="search" value={filter} onChange={e => search(e.target.value)} placeholder="Search by title, URL or category…" />
                   <small>{matches.length} of {rows.length} entries · Select one to edit</small>
                 </div>
-                <div className="entries" aria-label="Matching entries">
+                <div className="entries" aria-label="Matching entries" tabIndex={0}>
                   {!matches.length && <p>No matches in {titles[tab]}.</p>}
                   {matches.map(({ entry: a, position: i }) => (
                     <div
@@ -544,8 +544,8 @@ export default function Studio({
                         aria-pressed={index === i}
                         onClick={() => { choose(i); view(true); }}
                       >
-                        {i + 1} · {a.title.en || a.title.ur || a.id}{" "}
-                        {!a.visible && " · Hidden"}
+                        <span className="entry-title">{a.title.en || a.title.ur || a.id}</span>
+                        {(a.slug || !a.visible) && <small>{a.slug && publicPath(site, a.slug)}{!a.visible && (a.slug ? " · Hidden draft" : "Hidden draft")}</small>}
                       </button>
                       <button
                         aria-label="Move up"
@@ -564,7 +564,7 @@ export default function Studio({
                     </div>
                   ))}
                 </div>
-                <div className="tools">
+                <div className="tools content-manager-actions">
                   {group !== "sections" && (
                     <>
                       <button
@@ -607,7 +607,6 @@ export default function Studio({
                   <div className="selected-page-info">
                     <strong>Editing: {x.title.en || x.id}</strong>
                     <span>{x.visible ? "Included in publication" : "Hidden draft"} {x.slug ? " · " + publicPath(site, x.slug) : ""}</span>
-                    <p>Update text and photos below. Save changes, preview, then publish.</p>
                   </div>
                 )}
                 {x && (
@@ -624,7 +623,7 @@ export default function Studio({
                     }
                   />
                 )}
-              </>
+              </section>
             )}
             {tab === "Media" && demo && <p>Demo sites can use template images. Live uploads are unavailable in demos.</p>}
             {tab === "Media" && !demo && (
