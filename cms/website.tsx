@@ -598,7 +598,10 @@ export default function Website({
                     : "")
               }
             >
-              {page.layout !== undefined ? <LayoutView nodes={page.layout} site={s} lang={l} preview={preview} /> : <>
+              {page.layout !== undefined ? <>
+                {t(page.description) && <p>{t(page.description)}</p>}
+                <LayoutView nodes={page.layout} site={s} lang={l} preview={preview} />
+              </> : <>
               {photo(page.image)}
               <p>{t(page.description)}</p>
               {page.blocks.map((b, i) => {

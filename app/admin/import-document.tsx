@@ -5,7 +5,18 @@ import { ImportDocumentPreview } from "./import-preview";
 import { importDocument } from "@/cms/import-layout";
 import type { Item, Site } from "@/cms/model";
 
-export function ImportDocument({ site, change, draft, setDraft, onAdded }: { site: Site; change: (patch: Partial<Site>) => void; draft?: Item; setDraft: (draft?: Item) => void; onAdded: (group: "pages" | "articles", position: number) => void }) {
+type ImportProps = {
+  draft?: Item;
+  setDraft: (draft?: Item) => void;
+} & (
+  { replace: (draft: Item) => void }
+  | { site: Site; change: (patch: Partial<Site>) => void;
+      onAdded: (group: "pages" | "articles", position: number) => void }
+);
+
+export function ImportDocument(props: ImportProps) {
+  const { draft, setDraft } = props;
+  const replace = "replace" in props ? props.replace : undefined;
   const [group, setGroup] = useState<"" | "pages" | "articles">("");
   const [lang, setLang] = useState<"en" | "ur">("en");
   const [status, setStatus] = useState("");
@@ -40,7 +51,8 @@ export function ImportDocument({ site, change, draft, setDraft, onAdded }: { sit
     } finally { setBusy(false); }
   }
   function add(row: Item) {
-    if (!group) return;
+    if ("replace" in props || !group) return;
+    const { site, change, onAdded } = props;
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(row.slug) || row.slug.length > 100 ||
         ["admin", "api", "media", "ur", "fallback", "404", "index"].includes(row.slug) ||
         [...site.pages, ...site.services, ...site.articles].some((entry) => entry.slug === row.slug)) {
@@ -52,15 +64,19 @@ export function ImportDocument({ site, change, draft, setDraft, onAdded }: { sit
     onAdded(group, site[group].length);
   }
   async function read(file: File) {
+    setBusy(true);
+    setDraft(undefined);
+    setStatus("");
     try {
       if (file.size > 2_000_000) throw Error("Choose an HTML file under 2 MB.");
       const row: Item = importDocument(await file.text(), lang);
       setGroup("");
       setDraft(row);
-      setStatus("Review the imported draft before adding it.");
+      setStatus(replace ? "Review the source before replacing this draft’s body." : "Review the imported draft before adding it.");
     } catch (error) { setStatus(error instanceof Error ? error.message : "Import failed."); }
+    finally { setBusy(false); }
   }
-  return <section><h2>Import a page</h2>
+  return <section aria-label="Import content"><h3>{replace ? "Import into this page" : "Import a page"}</h3>
     <label>Source URL<input type="url" value={url} onChange={(e) => setURL(e.target.value)} /></label>
     <button type="button" disabled={busy || !url.trim()} onClick={() => void fetchPage()}>
       {busy ? "Fetching…" : "Fetch page"}
@@ -69,12 +85,22 @@ export function ImportDocument({ site, change, draft, setDraft, onAdded }: { sit
     <label>Source language<select value={lang} onChange={(e) => setLang(e.target.value as typeof lang)}>
       <option value="en">English</option><option value="ur">Urdu</option>
     </select></label>
-    <input type="file" accept=".html,.htm,text/html" onChange={(e) => {
+    <label>Or upload HTML<input disabled={busy} type="file" accept=".html,.htm,text/html" onChange={(e) => {
       const file = e.target.files?.[0];
       if (file) void read(file);
       e.target.value = "";
-    }} />
-    {draft && <ImportDocumentPreview draft={draft} group={group} setGroup={setGroup} update={setDraft} add={() => add(draft)} />}
+    }} /></label>
+    {draft && replace && <div className="tools">
+      <p>Ready to import: {draft.title[lang]} · {draft.layout?.length ?? 0} blocks</p>
+      <button type="button" onClick={() => {
+        if (!confirm("Replace the body of this draft with the imported content?")) return;
+        replace(draft);
+        setDraft(undefined);
+        setStatus("Body imported. Edit the blocks below and save your draft.");
+      }}>Replace draft body</button>
+      <button type="button" onClick={() => { setDraft(undefined); setStatus(""); }}>Cancel import</button>
+    </div>}
+    {draft && !replace && <ImportDocumentPreview draft={draft} group={group} setGroup={setGroup} update={setDraft} add={() => add(draft)} />}
     <p role="status">{status}</p>
   </section>;
 }

@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { ImportDocument } from "./import-document";
 import { Site, Group, Item, routes, block, incomplete } from "@/cms/model";
 import { Field, Both, Check, Pick, Color, Contrast } from "./fields";
 import { Tree } from "./layout-editor";
@@ -12,6 +14,7 @@ export function Entry({
   x: Item;
   update: (v: Partial<Item>) => void;
 }) {
+  const [importDraft, setImportDraft] = useState<Item>();
   const doc = routes.some((k) => k === g),
     section = g === "sections",
     link = ["menu", "footer", "social"].includes(g);
@@ -48,8 +51,15 @@ export function Entry({
         <p>Missing translations · {incomplete(x).join(", ")}</p>
       )}
       {section && pair("label", "Eyebrow")}
-      {pair("title", link ? "Link text" : "Heading")}
-      {doc && pair("extra", "Full page heading · optional")}
+      {doc ? <section className="page-copy-fields">
+        <h3>Heading and description</h3>
+        {pair("title", "Page title")}
+        {pair("extra", "Displayed heading · optional")}
+        {pair("description", "Description")}
+        <Field name="URL slug" value={x.slug} set={(slug) => update({ slug })} />
+        <ImportDocument draft={importDraft} setDraft={setImportDraft}
+          replace={(draft) => update({ layout: draft.layout, blocks: [] })} />
+      </section> : pair("title", link ? "Link text" : "Heading")}
       {fixedForm && (
         <p>
           These messages use the WhatsApp number in Contact settings. Preview
@@ -66,10 +76,7 @@ export function Entry({
           The first four entries appear in the introductory links.
         </p>
       )}
-      {doc && (
-        <Field name="Slug" value={x.slug} set={(slug) => update({ slug })} />
-      )}
-      {!link && pair("description", g === "faqs" ? "Answer" : "Description")}
+      {!doc && !link && pair("description", g === "faqs" ? "Answer" : "Description")}
       {section &&
         ["about", "home", "basics", "dua"].includes(x.id) &&
         pair(

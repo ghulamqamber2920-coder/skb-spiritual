@@ -611,6 +611,7 @@ export default function Studio({
                 )}
                 {x && (
                   <Entry
+                    key={group + ":" + x.id}
                     site={site}
                     group={group}
                     x={x}

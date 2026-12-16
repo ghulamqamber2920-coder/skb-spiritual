@@ -442,3 +442,16 @@
 .studio .content-manager .entries small { overflow-wrap: anywhere; }
 .studio .content-manager .entries small { color: #526a5c; font-weight: 400; }
 .studio .content-manager-actions { align-items: center; }
+
+.studio .page-copy-fields {
+  display: grid;
+  gap: 12px;
+}
+.studio .page-copy-fields > section {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #d9e1dd;
+  border-radius: 12px;
+  background: #f8faf8;
+}
