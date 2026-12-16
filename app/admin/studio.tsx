@@ -117,18 +117,22 @@ const hostingTrigger = process.env.NEXT_PUBLIC_SKB_HOSTING_TRIGGER_URL;
 export default function Studio({
   email,
   year,
+  demo,
+  onWebsites,
 }: {
   email: string;
   year: number;
+  demo?: { site: Site; save: (site: Site) => void };
+  onWebsites: () => void;
 }) {
   const [importDraft, setImportDraft] = useState<Item>();
   const [builderPage, setBuilderPage] = useState<Item>();
   const [undo, setUndo] = useState<Site[]>([]);
   const [redo, setRedo] = useState<Site[]>([]);
-  const [state, set] = useState<State>(),
+  const [state, set] = useState<State | undefined>(demo ? { site: demo.site, revision: 0, publishedRevision: 0, modified: "", published: "", previous: false, protectedIds: [] } : undefined),
     [tab, select] = useState<Tab>("Dashboard"),
     [index, choose] = useState(0),
-    [note, say] = useState("Loading…"),
+    [note, say] = useState(demo ? "Demo draft · saved in this browser" : "Loading…"),
     [dirty, mark] = useState(false),
     [busy, wait] = useState(false),
     [filter, search] = useState(""),
@@ -165,13 +169,14 @@ export default function Studio({
     };
   }, [hosting, publishedRevision]);
   useEffect(() => {
+    if (demo) return;
     request("load")
       .then((data) => {
         set(data);
         say("Ready");
       })
       .catch((e) => say(e.message));
-  }, []);
+  }, [demo]);
   useEffect(() => {
     if (!dirty) return;
     function warn(e: BeforeUnloadEvent) {
@@ -204,7 +209,8 @@ export default function Studio({
       <main className="access">
         <div>
           <p>{note}</p>
-          <button onClick={logout}>Sign out</button>
+          <button onClick={() => { if (!dirty || confirm("Leave without saving these changes?")) onWebsites(); }}>Websites</button>
+            <button onClick={logout}>Sign out</button>
         </div>
       </main>
     );
@@ -262,6 +268,17 @@ export default function Studio({
     }
   }
   async function run(op: string, file?: File) {
+    if (demo) {
+      if (op !== "save") { say("This action is available for the live site."); return; }
+      try {
+        demo.save(site);
+        mark(false);
+        say("Demo draft saved in this browser");
+      } catch (error) {
+        say(error instanceof Error ? error.message : "Could not save the demo draft.");
+      }
+      return;
+    }
     if (
       op === "publish" &&
       (issue ||
@@ -409,11 +426,12 @@ export default function Studio({
             </button>
             <button
               className="publish"
-              disabled={busy}
+              disabled={!!demo || busy}
               onClick={() => run("publish")}
             >
               Publish website
             </button>
+            <button onClick={() => { if (!dirty || confirm("Leave without saving these changes?")) onWebsites(); }}>Websites</button>
             <button onClick={logout}>Sign out</button>
           </div>
         </header>
@@ -436,7 +454,7 @@ export default function Studio({
         )}
         <div className={show ? "panes live-editor-layout" : "single"}>
           <fieldset disabled={busy} className="editor">
-            {tab === "Leads" && <Leads />}
+            {tab === "Leads" && (demo ? <p>Lead collection is unavailable for browser-only demos.</p> : <Leads />)}
             {tab === "Import" && <ImportDocument site={site} change={change} draft={importDraft} setDraft={setImportDraft} />}
             {tab === "Builder" && <LayoutEditor site={site} change={change} previewTarget={setBuilderPage} />}
             {tab === "Dashboard" && (
@@ -601,7 +619,8 @@ export default function Studio({
                 )}
               </>
             )}
-            {tab === "Media" && (
+            {tab === "Media" && demo && <p>Demo sites can use template images. Live uploads are unavailable in demos.</p>}
+            {tab === "Media" && !demo && (
               <>
                 <label>
                   Upload · JPEG, PNG or WebP up to 8 MB

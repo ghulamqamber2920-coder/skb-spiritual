@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Website from "@/cms/website";
-import { Site, Item, project } from "@/cms/model";
+import { Site, Item, project, routes } from "@/cms/model";
 export function Preview({
   site,
   page,
@@ -35,10 +35,14 @@ export function Preview({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [fullscreen]);
+  const group = page && routes.find((key) => site[key].some((row) => row.id === page.id));
+  const visibleSite = page && group
+    ? { ...site, [group]: site[group].map((row) => row.id === page.id ? { ...page, visible: true } : row) }
+    : site;
   return (
     <div className={fullscreen ? "preview preview-fullscreen" : "preview"}>
       <div className="preview-heading">
-        <div><strong>Live draft preview</strong><small>Updates while you edit · not published</small></div>
+        <div><strong>Live draft preview</strong><small>{site.settings.brand[lang] || site.settings.brand.en} · {page ? page.title[lang] || page.title.en || "Untitled page" : lang === "ur" ? "مرکزی صفحہ" : "Homepage"}</small></div>
         <button type="button" onClick={() => expand(!fullscreen)}>
           {fullscreen ? "Close full screen" : "Full screen"}
         </button>
@@ -81,7 +85,7 @@ export function Preview({
         {body &&
           createPortal(
             <Website
-              site={project(site)}
+              site={{ ...project(visibleSite), media: site.media }}
               language={lang}
               page={page}
               year={year}

@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { authentication } from "@/cms/firebase";
 import { authorize } from "./login";
-import Studio from "./studio";
+import Websites from "./websites";
 export default function Admin() {
-  const [owner, setOwner] = useState<{ email: string; year: number }>();
+  const [owner, setOwner] = useState<{ email: string; year: number; uid: string }>();
   useEffect(() => {
     const auth = authentication();
     let timer: number | undefined,
@@ -19,7 +19,7 @@ export default function Admin() {
       try {
         const expires = await authorize(user);
         if (!active || auth.currentUser !== user) return;
-        setOwner({ email: user.email || "", year: new Date().getFullYear() });
+        setOwner({ uid: user.uid, email: user.email || "", year: new Date().getFullYear() });
         timer = window.setTimeout(
           () => void signOut(auth),
           expires - Date.now(),
@@ -35,7 +35,7 @@ export default function Admin() {
     };
   }, []);
   return owner ? (
-    <Studio {...owner} />
+    <Websites {...owner} />
   ) : (
     <main className="access">Checking access…</main>
   );
