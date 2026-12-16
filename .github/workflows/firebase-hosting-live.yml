@@ -1,0 +1,107 @@
+name: SKB Hosting Live
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Published revision from SKB Admin. Leave blank to release the current revision manually.
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skb-hosting-live
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.1'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Fetch and validate the published snapshot
+        id: snapshot
+        env:
+          REQUESTED_REVISION: ${{ inputs.revision }}
+        run: |
+          npm run snapshot
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { appendFileSync, readFileSync } from "node:fs";
+
+          const { revision } = JSON.parse(readFileSync("cms/published.json", "utf8"));
+          const requested = process.env.REQUESTED_REVISION;
+          if (requested) {
+            assert(/^[1-9]\d*$/.test(requested) && Number.isSafeInteger(Number(requested)));
+            assert(revision >= Number(requested), "Requested publication is unavailable");
+          }
+          const response = await fetch("https://skb-spiritual.web.app/hosting-revision.json", { cache: "no-store" });
+          assert(response.status === 404 || response.ok, "Could not check current Hosting revision");
+          const current = response.ok ? (await response.json()).revision : 0;
+          assert(Number.isSafeInteger(current) && current >= 0, "Invalid live revision");
+          const release = requested ? current < revision : current <= revision;
+          appendFileSync(process.env.GITHUB_OUTPUT, "release=" + release + "\n");
+          console.log("Published revision", revision, "Hosting revision", current, "Release needed", release);
+          JS
+
+      - name: Build and verify the static export
+        if: steps.snapshot.outputs.release == 'true'
+        env:
+          FIREBASE_WEB_API_KEY: ${{ vars.SKB_FIREBASE_WEB_API_KEY }}
+          NEXT_PUBLIC_SKB_HOSTING_TRIGGER_URL: https://skb-hosting-publish.muhammadkashif67681.workers.dev/publish
+          NEXT_PUBLIC_SITE_ORIGIN: https://skb-spiritual.web.app
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          test -n "$FIREBASE_WEB_API_KEY"
+          npm run build -- --webpack
+          npm run typecheck
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/verify-hosting.mjs
+
+      - name: Confirm the build still matches the published revision
+        if: steps.snapshot.outputs.release == 'true'
+        id: latest
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { appendFileSync, readFileSync } from "node:fs";
+          const { revision } = JSON.parse(readFileSync("cms/published.json", "utf8"));
+          const result = await fetch("https://firestore.googleapis.com/v1/projects/skb-spiritual/databases/(default)/documents/published/site?mask.fieldPaths=revision");
+          assert(result.ok, "Unable to recheck current publication");
+          const latest = Number((await result.json()).fields?.revision?.integerValue);
+          assert(Number.isSafeInteger(latest) && latest >= revision, "Invalid current publication revision");
+          appendFileSync(process.env.GITHUB_OUTPUT, "release=" + (latest === revision) + "\n");
+          JS
+
+      - name: Deploy Firebase Hosting live
+        if: steps.latest.outputs.release == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SKB_SPIRITUAL }}
+          firebaseToolsVersion: '15.39.0'
+          projectId: skb-spiritual
+          channelId: live
+
+      - name: Verify the live Hosting release
+        if: steps.latest.outputs.release == 'true'
+        env:
+          NEXT_PUBLIC_SITE_ORIGIN: https://skb-spiritual.web.app
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/verify-hosting.mjs --live; then exit 0; fi
+            sleep 5
+          done
+          exit 1
