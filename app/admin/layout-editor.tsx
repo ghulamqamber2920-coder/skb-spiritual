@@ -83,7 +83,7 @@ export function LayoutEditor({ site, change, previewTarget }: {
     </>}
   </section>;
 }
-function Tree({ nodes, site, set, depth }: {
+export function Tree({ nodes, site, set, depth }: {
   nodes: LayoutElement[]; site: Site; set: (nodes: LayoutElement[]) => void; depth: number;
 }) {
   const [selected, select] = useState("");

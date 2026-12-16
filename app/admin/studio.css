@@ -394,3 +394,10 @@
 .layout-tree { display: grid; gap: 10px; margin: 12px 0; }
 .layout-tree fieldset { min-width: 0; border: 1px solid #b9c9c1; border-radius: 8px; padding: 10px; }
 .layout-editor > label, .layout-tree label { display: grid; gap: 4px; margin-block: 8px; }
+
+.studio .entries {
+  min-height: 54px;
+  max-height: 240px;
+  align-self: start;
+  padding: 4px;
+}

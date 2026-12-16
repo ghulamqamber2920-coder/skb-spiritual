@@ -5,7 +5,7 @@ import { ImportDocumentPreview } from "./import-preview";
 import { importDocument } from "@/cms/import-layout";
 import type { Item, Site } from "@/cms/model";
 
-export function ImportDocument({ site, change, draft, setDraft }: { site: Site; change: (patch: Partial<Site>) => void; draft?: Item; setDraft: (draft?: Item) => void }) {
+export function ImportDocument({ site, change, draft, setDraft, onAdded }: { site: Site; change: (patch: Partial<Site>) => void; draft?: Item; setDraft: (draft?: Item) => void; onAdded: (group: "pages" | "articles", position: number) => void }) {
   const [group, setGroup] = useState<"" | "pages" | "articles">("");
   const [lang, setLang] = useState<"en" | "ur">("en");
   const [status, setStatus] = useState("");
@@ -49,8 +49,7 @@ export function ImportDocument({ site, change, draft, setDraft }: { site: Site; 
     }
     change({ [group]: [...site[group], row] });
     setDraft(undefined);
-    const manager = group === "articles" ? "Articles & blog" : "Page manager";
-    setStatus("Added to " + manager + " as a hidden draft. Use Save changes to store it. Review translations and enable it before publishing.");
+    onAdded(group, site[group].length);
   }
   async function read(file: File) {
     try {

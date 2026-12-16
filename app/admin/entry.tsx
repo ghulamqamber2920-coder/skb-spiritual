@@ -1,5 +1,6 @@
 import { Site, Group, Item, routes, block, incomplete } from "@/cms/model";
 import { Field, Both, Check, Pick, Color, Contrast } from "./fields";
+import { Tree } from "./layout-editor";
 export function Entry({
   site,
   group: g,
@@ -152,9 +153,14 @@ export function Entry({
           />
         </>
       )}
+      {doc && x.layout !== undefined && <>
+        <h3>Page content</h3>
+        <p>Select a block below to edit its text, links or design.</p>
+        <Tree key={x.id} nodes={x.layout} site={site} set={(layout) => update({ layout })} depth={0} />
+      </>}
       {doc && (
         <>
-          <h3>Page content</h3>
+          {x.layout === undefined && <><h3>Page content</h3>
           {blocks.map((b, i) => (
             <div key={i} className="block-edit">
               <div className="tools">
@@ -216,6 +222,7 @@ export function Entry({
           >
             + Add block
           </button>
+          </>}
           <h3>Search & sharing</h3>
           {pair("seoTitle", "SEO title")}
           {pair("seoDescription", "SEO description")}

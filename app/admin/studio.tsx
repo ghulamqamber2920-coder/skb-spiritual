@@ -13,6 +13,7 @@ import {
   routes,
   incomplete,
   publicationIssue,
+  publicPath,
   replaceImage,
 } from "@/cms/model";
 import { request } from "@/cms/repository";
@@ -220,6 +221,11 @@ export default function Studio({
   const group = groups.find((k) => k === tab);
   const rows = group ? site[group] : [],
     x = rows[index];
+  const query = filter.trim().toLowerCase();
+  const matches = rows.map((entry, position) => ({ entry, position })).filter(({ entry }) =>
+    !query || [entry.title.en, entry.title.ur, entry.extra.en, entry.extra.ur,
+      entry.slug, entry.id, entry.category.en, entry.category.ur, publicPath(site, entry.slug)]
+      .some((value) => value.toLowerCase().includes(query)));
   const selected =
     group && routes.some((k) => k === group) && detail ? x : undefined;
   const refs = used(site);
@@ -455,7 +461,7 @@ export default function Studio({
         <div className={show ? "panes live-editor-layout" : "single"}>
           <fieldset disabled={busy} className="editor">
             {tab === "Leads" && (demo ? <p>Lead collection is unavailable for browser-only demos.</p> : <Leads />)}
-            {tab === "Import" && <ImportDocument site={site} change={change} draft={importDraft} setDraft={setImportDraft} />}
+            {tab === "Import" && <ImportDocument site={site} change={change} draft={importDraft} setDraft={setImportDraft} onAdded={(destination, position) => { go(destination); choose(position); }} />}
             {tab === "Builder" && <LayoutEditor site={site} change={change} previewTarget={setBuilderPage} />}
             {tab === "Dashboard" && (
               <div className="quick-start">
@@ -516,10 +522,11 @@ export default function Studio({
                 <div className="page-finder">
                   <label htmlFor="entry-search">Find a {tab === "articles" ? "blog article" : tab === "services" ? "service or child page" : "page or section"}</label>
                   <input id="entry-search" type="search" value={filter} onChange={e => search(e.target.value)} placeholder="Search by title, URL or category…" />
-                  <small>{rows.length} entries · Select one to edit its content, photos and SEO</small>
+                  <small>{matches.length} of {rows.length} entries · Select one to edit</small>
                 </div>
-                <div className="entries">
-                  {rows.map((a, i) => (!filter.trim() || [a.title.en, a.title.ur, a.slug, a.id, a.category.en, a.category.ur].some(v => v.toLowerCase().includes(filter.toLowerCase()))) && (
+                <div className="entries" aria-label="Matching entries">
+                  {!matches.length && <p>No matches in {titles[tab]}.</p>}
+                  {matches.map(({ entry: a, position: i }) => (
                     <div
                       draggable
                       onDragStart={(e) =>
@@ -535,9 +542,9 @@ export default function Studio({
                     >
                       <button
                         aria-pressed={index === i}
-                        onClick={() => choose(i)}
+                        onClick={() => { choose(i); view(true); }}
                       >
-                        {i + 1} · {a.title.en || a.id}{" "}
+                        {i + 1} · {a.title.en || a.title.ur || a.id}{" "}
                         {!a.visible && " · Hidden"}
                       </button>
                       <button
@@ -599,7 +606,7 @@ export default function Studio({
                 {x && (
                   <div className="selected-page-info">
                     <strong>Editing: {x.title.en || x.id}</strong>
-                    <span>{x.visible ? "Included in publication" : "Hidden draft"} {x.slug ? " · /" + x.slug : ""}</span>
+                    <span>{x.visible ? "Included in publication" : "Hidden draft"} {x.slug ? " · " + publicPath(site, x.slug) : ""}</span>
                     <p>Update text and photos below. Save changes, preview, then publish.</p>
                   </div>
                 )}
