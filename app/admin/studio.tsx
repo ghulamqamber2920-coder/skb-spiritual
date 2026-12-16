@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import type { LayoutElement } from "@/cms/layout";
 import { Photo } from "@/cms/media";
 import {
   colors,
@@ -238,6 +239,15 @@ export default function Studio({
     : selected;
   const refs = used(site);
   const issue = publicationIssue(site);
+  function editPreviewPage(patch: Partial<Item>) {
+    if (tab === "Import" && importDraft) {
+      setImportDraft({ ...importDraft, ...patch });
+    } else if (stagedImport && x && patch.layout) {
+      setStagedBody({ entryId: x.id, draft: { ...stagedImport, ...patch } });
+    } else if (group && selected) {
+      change({ [group]: rows.map((row) => row.id === selected.id ? { ...row, ...patch } : row) });
+    }
+  }
   function change(patch: Partial<Site>) {
     setUndo((history) => [...history.slice(-29), site]);
     setRedo([]);
@@ -902,7 +912,7 @@ export default function Studio({
           </fieldset>
           {show && (
             <section className="live-preview-pane" aria-label="Live draft website preview">
-              <Preview selectedBlock={selectedBlock} onSelectBlock={((tab === "Import" && importDraft?.layout) || (tab !== "Builder" && pagePreview?.layout)) ? setSelectedBlock : undefined} site={site} page={tab === "Import" ? importDraft : tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : pagePreview} year={year} />
+              <Preview onEditLayout={(layout: LayoutElement[]) => editPreviewPage({ layout })} onEditPage={tab === "Import" || (tab !== "Builder" && selected) ? editPreviewPage : undefined} selectedBlock={selectedBlock} onSelectBlock={((tab === "Import" && importDraft?.layout) || (tab !== "Builder" && pagePreview?.layout)) ? setSelectedBlock : undefined} site={site} page={tab === "Import" ? importDraft : tab === "Builder" ? [...site.pages, ...site.services, ...site.articles].find((row) => row.id === builderPage?.id) : pagePreview} year={year} />
             </section>
           )}
         </div>

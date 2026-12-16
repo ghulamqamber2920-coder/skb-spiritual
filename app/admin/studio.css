@@ -490,3 +490,17 @@
 @media (max-width: 700px) {
   .websites-dashboard .website-cards { grid-template-columns: 1fr; }
 }
+
+.studio .preview-block-editor {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  margin-block: 8px;
+  border: 1px solid #cfba86;
+  border-radius: 10px;
+  background: #f8f5eb;
+}
+.studio .preview-block-editor > .tools {
+  align-items: center;
+  justify-content: space-between;
+}

@@ -1,20 +1,39 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { layout, newElement, type LayoutElement } from "@/cms/layout";
+import { Both, Pick } from "./fields";
 import Website from "@/cms/website";
 import { Site, Item, project, routes } from "@/cms/model";
+function editNodes(nodes: LayoutElement[], id: string, edit: (node: LayoutElement) => LayoutElement[]): LayoutElement[] {
+  return nodes.flatMap((node) => node.id === id ? edit(node) :
+    node.children.length ? [{ ...node, children: editNodes(node.children, id, edit) }] : [node]);
+}
+
+function findBlock(nodes: LayoutElement[], id: string): LayoutElement | undefined {
+  for (const node of nodes) {
+    if (node.id === id) return node;
+    const match = findBlock(node.children, id);
+    if (match) return match;
+  }
+}
+
 export function Preview({
   site,
   page,
   year,
   selectedBlock,
   onSelectBlock,
+  onEditLayout,
+  onEditPage,
 }: {
   site: Site;
   page?: Item;
   year: number;
   selectedBlock?: string;
   onSelectBlock?: (id: string) => void;
+  onEditLayout?: (nodes: LayoutElement[]) => void;
+  onEditPage?: (patch: Partial<Item>) => void;
 }) {
   const [lang, language] = useState(site.settings.language);
   const [width, size] = useState(1280);
@@ -43,6 +62,21 @@ export function Preview({
   const visibleSite = page && group
     ? { ...site, [group]: site[group].map((row) => row.id === page.id ? { ...page, visible: true } : row) }
     : site;
+  const nodes = page?.layout;
+  const active = nodes && selectedBlock ? findBlock(nodes, selectedBlock) : undefined;
+  const [basics, showBasics] = useState(false);
+  const [editError, setEditError] = useState("");
+  function apply(edit: (node: LayoutElement) => LayoutElement[]) {
+    if (!nodes || !active || !onEditLayout) return false;
+    const updated = layout.safeParse(editNodes(nodes, active.id, edit));
+    if (!updated.success) {
+      setEditError("This change exceeds the page layout limits.");
+      return false;
+    }
+    setEditError("");
+    onEditLayout(updated.data);
+    return true;
+  }
   return (
     <div className={fullscreen ? "preview preview-fullscreen" : "preview"}>
       <div className="preview-heading">
@@ -62,6 +96,33 @@ export function Preview({
         </button>
       </div>
       <div className="preview-browser-label">Draft preview · {onSelectBlock && "Click a block to edit · "}{width === 1280 ? "Desktop" : width === 820 ? "Tablet" : "Mobile"}</div>
+      {page && onEditPage && <div className="preview-page-fields">
+        <button type="button" aria-expanded={basics} onClick={() => showBasics(!basics)}>Heading, description &amp; featured photo</button>
+        {basics && <section className="preview-block-editor" aria-label="Edit page details">
+          <Both name="Page title" value={page.title} set={(title) => onEditPage({ title })} />
+          <Both name="Displayed heading" value={page.extra} set={(extra) => onEditPage({ extra })} />
+          <Both name="Description" value={page.description} set={(description) => onEditPage({ description })} />
+          {page.layout === undefined && <Pick site={site} name="Featured photo" value={page.image} set={(image) => onEditPage({ image })} />}
+        </section>}
+      </div>}
+      {active && onEditLayout && <section className="preview-block-editor" aria-label="Edit selected block">
+        <div className="tools">
+          <strong>{active.type === "Container" ? "Edit section" : "Edit " + active.type.toLowerCase()}</strong>
+          <button type="button" onClick={() => { setEditError(""); onSelectBlock?.(""); }}>Done</button>
+        </div>
+        {["Heading", "Text", "Button", "Popup"].includes(active.type) &&
+          <Both name="Block text" value={active.text} set={(text) => apply((node) => [{ ...node, text }])} />}
+        {active.type === "Image" ? <Pick site={site} name="Replace photo" value={active.image}
+          set={(image) => apply((node) => [{ ...node, image }])} />
+          : <Pick site={site} name="Add photo from media library" value="" set={(image) => {
+            if (!image) return;
+            const photo = { ...newElement("Image"), image };
+            if (apply((node) => node.type === "Container"
+              ? [{ ...node, children: [...node.children, photo] }]
+              : [node, photo])) onSelectBlock?.(photo.id);
+          }} />}
+        {editError && <p role="alert">{editError}</p>}
+      </section>}
       <div ref={box} className="viewport" data-device={width}>
         <iframe
           title="Draft preview"
@@ -90,13 +151,19 @@ export function Preview({
           createPortal(
             <div className={onSelectBlock ? "layout-preview-editor" : undefined}
               onClickCapture={(event) => {
+                const target = event.target as HTMLElement;
+                if (onEditPage && target.closest?.("[data-preview-page-copy]")) {
+                  showBasics(true);
+                  onSelectBlock?.("");
+                  return;
+                }
                 if (!onSelectBlock) return;
                 const id = (event.target as HTMLElement).closest?.("[data-layout-id]")?.getAttribute("data-layout-id");
                 if (!id) return;
                 event.preventDefault();
                 event.stopPropagation();
                 onSelectBlock(id);
-                expand(false);
+                setEditError("");
               }}>
               {selectedBlock && onSelectBlock && /^[a-z0-9-]+$/.test(selectedBlock) && <style>{
                 `.layout-preview-editor [data-layout-id="${selectedBlock}"] { outline: 3px solid #bc984a; outline-offset: -3px; }`

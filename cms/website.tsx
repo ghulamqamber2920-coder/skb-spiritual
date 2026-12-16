@@ -580,7 +580,7 @@ export default function Website({
                 </>
               )}
               {t(page.category) || t(page.title)}
-              <h1>{t(page.extra) || t(page.title)}</h1>
+              <h1 data-preview-page-copy={preview ? "heading" : undefined}>{t(page.extra) || t(page.title)}</h1>
               <small>{page.date}</small>
               <div dir={ur ? "ltr" : "rtl"}>
                 {ur ? page.title.en : page.title.ur}
@@ -599,11 +599,11 @@ export default function Website({
               }
             >
               {page.layout !== undefined ? <>
-                {t(page.description) && <p>{t(page.description)}</p>}
+                {t(page.description) && <p data-preview-page-copy={preview ? "description" : undefined}>{t(page.description)}</p>}
                 <LayoutView nodes={page.layout} site={s} lang={l} preview={preview} />
               </> : <>
               {photo(page.image)}
-              <p>{t(page.description)}</p>
+              <p data-preview-page-copy={preview ? "description" : undefined}>{t(page.description)}</p>
               {page.blocks.map((b, i) => {
                 const body = t(b.body);
                 switch (b.type) {
