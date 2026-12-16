@@ -22,6 +22,12 @@ export function ImportDocument(props: ImportProps) {
   const [lang, setLang] = useState<"en" | "ur">("en");
   const [status, setStatus] = useState("");
   const [url, setURL] = useState("");
+  const [sourceBrand, setSourceBrand] = useState("");
+  const [sourceOwner, setSourceOwner] = useState("");
+  const [ownerName, setOwnerName] = useState("");
+  const { brand, telephone, whatsapp } = props.site.settings;
+  const siteName = brand[lang] || brand.en || brand.ur;
+  const identity = { sourceBrand, sourceOwner, siteName, ownerName: ownerName.trim() || siteName, telephone, whatsapp };
   const [busy, setBusy] = useState(false);
   async function fetchPage() {
     setBusy(true);
@@ -45,7 +51,7 @@ export function ImportDocument(props: ImportProps) {
       }
       const { html } = await response.json();
       setGroup("");
-      setDraft(importDocument(html, lang, source.href));
+      setDraft(importDocument(html, lang, source.href, identity));
       setStatus("Review the preview and organize the imported sections. Phone and WhatsApp links use your site settings.");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Import failed.");
@@ -70,7 +76,7 @@ export function ImportDocument(props: ImportProps) {
     setStatus("");
     try {
       if (file.size > 2_000_000) throw Error("Choose an HTML file under 2 MB.");
-      const row: Item = importDocument(await file.text(), lang);
+      const row: Item = importDocument(await file.text(), lang, undefined, identity);
       setGroup("");
       setDraft(row);
       setStatus(replace ? "Review the source before replacing this draft’s body." : "Review the imported draft before adding it.");
@@ -78,6 +84,13 @@ export function ImportDocument(props: ImportProps) {
     finally { setBusy(false); }
   }
   return <section aria-label="Import content"><h3>{replace ? "Import into this page" : "Import a page"}</h3>
+    <details className="import-identity">
+      <summary>Brand and owner names</summary>
+      <p>Site and author metadata are detected when available. Enter names here to override detection. Use these fields only for content you’re authorized to rebrand.</p>
+      <label>Previous website name<input maxLength={200} value={sourceBrand} onChange={(event) => setSourceBrand(event.target.value)} /></label>
+      <label>Previous owner name<input maxLength={200} value={sourceOwner} onChange={(event) => setSourceOwner(event.target.value)} /></label>
+      <label>Your owner name<input maxLength={200} value={ownerName} placeholder={siteName} onChange={(event) => setOwnerName(event.target.value)} /></label>
+    </details>
     <label>Source URL<input type="url" value={url} onChange={(e) => setURL(e.target.value)} /></label>
     <button type="button" disabled={busy || !url.trim()} onClick={() => void fetchPage()}>
       {busy ? "Fetching…" : "Fetch page"}

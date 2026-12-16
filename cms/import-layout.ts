@@ -1,3 +1,4 @@
+import { cleanImportedText, type ImportIdentity } from "./import-identity";
 import { newElement, type LayoutElement } from "./layout";
 import { bi, item, safeLink, type Item } from "./model";
 
@@ -13,10 +14,17 @@ function contactTarget(raw: string): "phone" | "whatsapp" | undefined {
 }
 
 /** Import editorial content from an owner-provided HTML file. */
-export function importDocument(html: string, language: "en" | "ur", source?: string): Item {
+export function importDocument(html: string, language: "en" | "ur", source?: string, identity?: ImportIdentity): Item {
   const doc = document.createElement("template");
   doc.innerHTML = html;
   const content = doc.content;
+  const metadata = (selector: string) => content.querySelector(selector)?.getAttribute("content")?.trim();
+  const sourceIdentity = identity && {
+    ...identity,
+    sourceBrand: identity.sourceBrand?.trim() || metadata('meta[property="og:site_name"], meta[name="application-name"]'),
+    sourceOwner: identity.sourceOwner?.trim() || metadata('meta[name="author"]'),
+  };
+  const clean = (value: string) => sourceIdentity ? cleanImportedText(value, sourceIdentity) : value;
   const title = (content.querySelector("h1")?.textContent || content.querySelector("title")?.textContent || "Imported page").trim().slice(0, 200);
   content.querySelectorAll("script,style,iframe,form,nav,header,footer,aside,noscript,template").forEach((node) => node.remove());
   const root = content.querySelector("article") || content.querySelector("main") || content;
@@ -54,9 +62,9 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
     const node = newElement(link ? "Button" : heading ? "Heading" : "Text");
     const text = contact === "phone" ? (language === "ur" ? "کال کریں" : "Call us")
       : contact === "whatsapp" ? (language === "ur" ? "واٹس ایپ کریں" : "Message on WhatsApp") : label;
-    add({ ...node, text: local(text), url: link ? url : "" }, heading);
+    add({ ...node, text: local(clean(text).slice(0, 12000)), url: link ? url : "" }, heading);
   }
   if (!nodes.length) throw Error("No readable content found.");
   const id = "import-" + crypto.randomUUID();
-  return item.parse({ id, slug: source ? new URL(source).pathname.split("/").filter(Boolean).at(-1)?.slice(0, 100) || id : id, title: local(title), visible: false, layout: nodes });
+  return item.parse({ id, slug: source ? new URL(source).pathname.split("/").filter(Boolean).at(-1)?.slice(0, 100) || id : id, title: local(clean(title).slice(0, 200)), visible: false, layout: nodes });
 }
