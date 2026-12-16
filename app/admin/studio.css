@@ -504,3 +504,19 @@
   align-items: center;
   justify-content: space-between;
 }
+
+.studio .site-import-flow { display: grid; gap: 16px; }
+.studio .site-import-flow form { display: grid; gap: 16px; }
+.studio .site-import-flow fieldset {
+  padding: 16px;
+  border: 1px solid #d9e1dd;
+  border-radius: 12px;
+}
+.studio .site-import-flow legend { padding-inline: 6px; font-weight: 700; }
+.studio .site-import-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+.studio .site-import-colors { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
+.studio .site-import-colors input[type="color"] { min-height: 38px; padding: 3px; }
