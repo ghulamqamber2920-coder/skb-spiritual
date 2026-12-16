@@ -27,19 +27,25 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
   const clean = (value: string) => sourceIdentity ? cleanImportedText(value, sourceIdentity) : value;
   const title = (content.querySelector("h1")?.textContent || content.querySelector("title")?.textContent || "Imported page").trim().slice(0, 200);
   content.querySelectorAll("script,style,iframe,form,nav,header,footer,aside,noscript,template").forEach((node) => node.remove());
-  const root = content.querySelector("article") || content.querySelector("main") || content;
+  const root = content.querySelector("main") || content.querySelector("article") || content;
   const local = (text: string) => language === "en" ? bi(text, "") : bi("", text);
   const nodes: LayoutElement[] = [];
   let section: LayoutElement | undefined;
+  let grid: LayoutElement | undefined;
+  const importedCards = new Set<Element>();
+  const editableText = (value: string) => local(clean(value.trim()).slice(0, 12000));
   function add(node: LayoutElement, heading: boolean) {
+    grid = undefined;
     if (!section || heading || section.children.length >= 40) {
       section = { ...newElement("Container"), padding: 18, margin: 12, radius: 12 };
       nodes.push(section);
     }
     section.children.push(node);
   }
-  for (const el of Array.from(root.querySelectorAll("h2,h3,p,li,a[href]")).slice(0, 100)) {
+  for (const el of Array.from(root.querySelectorAll("h2,h3,p,li,a[href]")).slice(0, 40)) {
     if (nodes.length >= 40) break;
+    const parentLink = el.closest("a[href]");
+    if (parentLink && importedCards.has(parentLink)) continue;
     if (el.closest("li") && el.tagName !== "LI" && !contactTarget(el.getAttribute("href") || "")) continue;
     const raw = el.getAttribute("href")?.trim() || "";
     const contact = contactTarget(raw);
@@ -58,6 +64,30 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
       try { url = new URL(raw, source).href; } catch { url = ""; }
     }
     const link = el.tagName === "A" && !!url && safeLink(url);
+    const cardHeading = link && !contact && el.querySelector("h2,h3,h4,h5,h6");
+    if (cardHeading) {
+      importedCards.add(el);
+      if (!grid || grid.children.length >= 40) {
+        grid = { ...newElement("Container"), columns: 3, margin: 12 };
+        nodes.push(grid);
+        section = undefined;
+      }
+      const cardTitle = cardHeading.textContent?.trim() || label;
+      const details = Array.from(el.querySelectorAll("p,small,time,[class*=category],[class*=badge],[class*=read-time]"))
+        .filter((element) => !element.contains(cardHeading))
+        .map((element) => element.textContent?.trim() ?? "")
+        .filter((value, index, values) => value && value !== cardTitle && values.indexOf(value) === index)
+        .slice(0, 3);
+      grid.children.push({
+        ...newElement("Container"), padding: 16, radius: 12, effect: "shadow",
+        children: [
+          { ...newElement("Heading"), text: editableText(cardTitle) },
+          ...details.map((value) => ({ ...newElement("Text"), text: editableText(value) })),
+          { ...newElement("Button"), text: local(language === "ur" ? "مزید پڑھیں" : "Read guide"), url },
+        ],
+      });
+      continue;
+    }
     const heading = /^H[23]$/.test(el.tagName);
     const node = newElement(link ? "Button" : heading ? "Heading" : "Text");
     const text = contact === "phone" ? (language === "ur" ? "کال کریں" : "Call us")
@@ -66,5 +96,5 @@ export function importDocument(html: string, language: "en" | "ur", source?: str
   }
   if (!nodes.length) throw Error("No readable content found.");
   const id = "import-" + crypto.randomUUID();
-  return item.parse({ id, slug: source ? new URL(source).pathname.split("/").filter(Boolean).at(-1)?.slice(0, 100) || id : id, title: local(clean(title).slice(0, 200)), visible: false, layout: nodes });
+  return item.parse({ id, slug: source ? new URL(source).pathname.split("/").filter(Boolean).at(-1)?.slice(0, 40) || id : id, title: local(clean(title).slice(0, 200)), visible: false, layout: nodes });
 }

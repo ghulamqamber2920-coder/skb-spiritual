@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { authentication } from "@/cms/firebase";
+import { ImportReference } from "./import-reference";
 import { Tree } from "./layout-editor";
 import { ImportDocumentPreview } from "./import-preview";
 import { importDocument } from "@/cms/import-layout";
@@ -104,6 +105,7 @@ export function ImportDocument(props: ImportProps) {
       if (file) void read(file);
       e.target.value = "";
     }} /></label>
+    <ImportReference />
     {draft && <div className="import-organizer">
       <h3>Organize imported sections</h3>
       <p>Open a section to edit its blocks. Use the arrows to move it or Remove to discard it.</p>
