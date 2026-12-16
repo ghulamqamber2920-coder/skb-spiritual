@@ -464,3 +464,29 @@
   margin-block: 8px;
   border: 1px solid #d9e1dd;
 }
+
+.studio.websites-dashboard {
+  display: block;
+  min-height: 100dvh;
+}
+.websites-dashboard > .workspace {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+}
+.websites-dashboard .website-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.studio.websites-dashboard .website-card {
+  max-height: none;
+  overflow: visible;
+  align-content: start;
+}
+.websites-dashboard > .workspace > .website-card { margin-bottom: 18px; }
+.websites-dashboard .website-card fieldset { display: grid; gap: 12px; min-width: 0; }
+.websites-dashboard .website-card li { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .websites-dashboard .website-cards { grid-template-columns: 1fr; }
+}
