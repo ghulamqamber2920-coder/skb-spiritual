@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { ArchivePreview } from "./archive-preview";
 import { authentication } from "@/cms/firebase";
 import { importWebsite, type ScanResult } from "@/cms/import-site";
 import { bi, colors, schema, type Site } from "@/cms/model";
 
 export function SiteImport({ onCreate }: { onCreate: (site: Site) => void }) {
   const [status, setStatus] = useState("");
-  const [mode, setMode] = useState<"zip" | "url">("zip");
+  const [mode, setMode] = useState<"original" | "zip" | "url">("original");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ScanResult>();
 
@@ -67,9 +68,11 @@ export function SiteImport({ onCreate }: { onCreate: (site: Site) => void }) {
     <p>Create a private draft from a website you have permission to reuse.</p>
     <p className="import-cleanup-note">Source scripts, SEO tags, trackers and site copyright footers are excluded. Set your own SEO and tracking IDs in the demo’s settings.</p>
     <div className="tools" role="group" aria-label="Import source">
-      <button type="button" disabled={busy} aria-pressed={mode === "zip"} onClick={() => { setMode("zip"); setResult(undefined); setStatus(""); }}>Upload ZIP</button>
+      <button type="button" disabled={busy} aria-pressed={mode === "original"} onClick={() => { setMode("original"); setResult(undefined); setStatus(""); }}>Preview original ZIP layout</button>
+      <button type="button" disabled={busy} aria-pressed={mode === "zip"} onClick={() => { setMode("zip"); setResult(undefined); setStatus(""); }}>Rebuild ZIP as Studio blocks</button>
       <button type="button" disabled={busy} aria-pressed={mode === "url"} onClick={() => { setMode("url"); setResult(undefined); setStatus(""); }}>Scan URL</button>
     </div>
+    {mode === "original" ? <ArchivePreview /> : <>
     <form onSubmit={(event) => {
       event.preventDefault();
       void scan(new FormData(event.currentTarget));
@@ -136,6 +139,7 @@ export function SiteImport({ onCreate }: { onCreate: (site: Site) => void }) {
         try { onCreate(schema.parse(result.site)); }
         catch (error) { setStatus(error instanceof Error ? error.message : "Could not save the demo."); }
       }}>Create editable demo</button>
+    </>}
     </>}
   </section>;
 }

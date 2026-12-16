@@ -524,3 +524,23 @@
 .studio .preview-view-settings { margin-block: 8px; }
 .studio .preview-view-settings summary { cursor: pointer; font-size: .85rem; }
 .studio .preview-settings-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.studio .archive-studio { display: grid; gap: 12px; }
+.studio .archive-studio iframe {
+  width: 100%;
+  height: min(80vh, 960px);
+  border: 1px solid #d9e1dd;
+  border-radius: 10px;
+  background: white;
+}
+.studio .archive-preview-tools { align-items: end; }
+.studio .archive-studio-fullscreen {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: #fff;
+  padding: 16px;
+  overflow: auto;
+  align-content: start;
+}
+.studio .archive-studio-fullscreen iframe { height: 83dvh; }
