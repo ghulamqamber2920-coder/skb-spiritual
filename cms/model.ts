@@ -334,7 +334,7 @@ export function replaceImage(site: Site, from: string, to: string) {
   return draft;
 }
 
-export function publicPath(site: Site, slug: string) {
+export function publicPath(site: Pick<Site, "pages" | "articles">, slug: string) {
   return (
     (site.articles.some((x) => x.slug === slug) ||
     site.pages.some((x) => x.category.en && x.slug === slug)
