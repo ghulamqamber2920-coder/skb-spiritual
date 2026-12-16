@@ -16,6 +16,7 @@ import {
   replaceImage,
 } from "@/cms/model";
 import { request } from "@/cms/repository";
+import { authentication } from "@/cms/firebase";
 import { reset } from "./login";
 import { Both, Check, Color, Contrast, Field, Pick } from "./fields";
 import { Entry } from "./entry";
@@ -50,6 +51,7 @@ type Tab = keyof typeof titles;
 type State = {
   site: Site;
   revision: number;
+  publishedRevision: number;
   modified: string;
   published: string;
   previous: boolean;
@@ -105,6 +107,7 @@ const labels: Record<string, string> = {
 const label = (k: string) =>
   labels[k] || k[0].toUpperCase() + k.slice(1).replace(/([A-Z])/g, " $1");
 const when = (v: string) => (v ? new Date(v).toLocaleString() : "Not yet");
+const hostingTrigger = process.env.NEXT_PUBLIC_SKB_HOSTING_TRIGGER_URL;
 export default function Studio({
   email,
   year,
@@ -122,6 +125,35 @@ export default function Studio({
     [mode, filterBy] = useState("All"),
     [show, preview] = useState(true),
     [detail, view] = useState(true);
+  const [hosting, setHosting] = useState<"idle" | "starting" | "queued" | "retry" | "live">("idle");
+  const publishedRevision = state?.publishedRevision;
+  useEffect(() => {
+    if (!hostingTrigger || !publishedRevision || hosting === "starting" || hosting === "live") return;
+    const abort = new AbortController();
+    const started = Date.now();
+    async function checkHosting() {
+      try {
+        const response = await fetch("/hosting-revision.json", {
+          cache: "no-store",
+          signal: abort.signal,
+        });
+        if (response.ok && (await response.json()).revision === publishedRevision) {
+          if (!abort.signal.aborted) setHosting("live");
+          return;
+        }
+      } catch {
+        // A deployment or connection may be temporarily unavailable.
+      }
+      if (!abort.signal.aborted && (hosting === "idle" || Date.now() - started >= 10 * 60_000))
+        setHosting("retry");
+    }
+    void checkHosting();
+    const timer = window.setInterval(checkHosting, 15_000);
+    return () => {
+      abort.abort();
+      window.clearInterval(timer);
+    };
+  }, [hosting, publishedRevision]);
   useEffect(() => {
     request("load")
       .then((data) => {
@@ -186,6 +218,26 @@ export default function Studio({
       media: site.media.map((m, j) => (i === j ? { ...m, ...patch } : m)),
     });
   }
+  async function startHosting(revision: number) {
+    if (!hostingTrigger) return;
+    setHosting("starting");
+    try {
+      const user = authentication().currentUser;
+      if (!user) throw Error("Sign in again.");
+      const token = await user.getIdToken();
+      const response = await fetch(hostingTrigger, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({ revision }),
+        redirect: "error",
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (response.status !== 202) throw Error("Hosting build was not queued.");
+      setHosting("queued");
+    } catch {
+      setHosting("retry");
+    }
+  }
   async function run(op: string, file?: File) {
     if (
       op === "publish" &&
@@ -220,6 +272,12 @@ export default function Studio({
           (["publish", "save"].includes(op) ? JSON.stringify(site) : undefined),
         rev,
       );
+      if (op === "publish") {
+        mark(false);
+        say("Published");
+        set((current) => current && { ...current, publishedRevision: rev + 1 });
+        void startHosting(rev + 1);
+      }
       const data: State = await request("load");
       set(data);
       mark(false);
@@ -335,6 +393,20 @@ export default function Studio({
         <div className="notice" role="status">
           {note} · Draft {revision} · {when(modified)}
         </div>
+        {hostingTrigger && hosting !== "idle" && (
+          <div className="notice" role="status">
+            {hosting === "live"
+              ? "Website live"
+              : hosting === "retry"
+                ? "Hosting is still on an earlier revision."
+                : "Updating the hosted website…"}
+            {hosting === "retry" && publishedRevision && (
+              <button disabled={busy} onClick={() => startHosting(publishedRevision)}>
+                Retry Hosting update
+              </button>
+            )}
+          </div>
+        )}
         <div className={show ? "panes live-editor-layout" : "single"}>
           <fieldset disabled={busy} className="editor">
             {tab === "Dashboard" && (
@@ -380,9 +452,10 @@ export default function Studio({
                 </button>
                 <p>
                   Save privately as often as needed. Publish applies all visible
-                  entries together. Hidden entries stay in the draft. Rebuild
-                  and redeploy to refresh static pages, search metadata and
-                  social images, including removals.
+                  entries together. Hidden entries stay in the draft.{" "}
+                  {hostingTrigger
+                    ? "Publishing also starts a Hosting update for static pages and search metadata."
+                    : "Rebuild and redeploy to refresh static pages, search metadata and social images."}
                 </p>
                 <a href="/" target="_blank" rel="noopener">
                   Visit public site ↗
